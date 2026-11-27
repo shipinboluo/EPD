@@ -1,0 +1,3510 @@
+{
+"s_002291089e8256": [
+"c17",
+"patient_020_node_3.tif"
+],
+"s_00271bb6d6ba23": [
+"c17",
+"patient_066_node_2.tif"
+],
+"s_0046e3b2ee5d5d": [
+"c16",
+"tumor_047.tif"
+],
+"s_005891f70ddf88": [
+"c17",
+"patient_028_node_3.tif"
+],
+"s_00ca46064b8417": [
+"c16",
+"normal_009.tif"
+],
+"s_0119fc1062d4fc": [
+"c16",
+"normal_005.tif"
+],
+"s_01f3fb7f7ff203": [
+"c16",
+"test_081.tif"
+],
+"s_023629a0d25429": [
+"c17",
+"patient_036_node_2.tif"
+],
+"s_029200c49a2bf5": [
+"c17",
+"patient_046_node_0.tif"
+],
+"s_029955a038be00": [
+"c17",
+"patient_024_node_3.tif"
+],
+"s_02a07c5c51374f": [
+"c16",
+"tumor_027.tif"
+],
+"s_02ace8214904f3": [
+"c16",
+"normal_151.tif"
+],
+"s_02b7b2c845f8ca": [
+"c16",
+"normal_062.tif"
+],
+"s_02eccbd68cc8fa": [
+"c17",
+"patient_084_node_1.tif"
+],
+"s_036389b2da34c0": [
+"c17",
+"patient_059_node_3.tif"
+],
+"s_03a542d9180022": [
+"c17",
+"patient_031_node_0.tif"
+],
+"s_03acb32360b6a7": [
+"c17",
+"patient_068_node_4.tif"
+],
+"s_03b7e5b4052e8c": [
+"c17",
+"patient_044_node_1.tif"
+],
+"s_03d2e48153b203": [
+"c17",
+"patient_002_node_4.tif"
+],
+"s_03ed8682c8dee2": [
+"c16",
+"tumor_040.tif"
+],
+"s_045baa4cfa450a": [
+"c16",
+"normal_044.tif"
+],
+"s_04943e594cc2dc": [
+"c16",
+"test_034.tif"
+],
+"s_04d207fa6b2d2e": [
+"c17",
+"patient_024_node_2.tif"
+],
+"s_04dc87a61f0a95": [
+"c16",
+"tumor_050.tif"
+],
+"s_05aa7618d19fc2": [
+"c16",
+"normal_118.tif"
+],
+"s_061205299677fa": [
+"c16",
+"test_048.tif"
+],
+"s_0669ca56bfd86d": [
+"c16",
+"normal_066.tif"
+],
+"s_067648fa7efdd7": [
+"c16",
+"normal_143.tif"
+],
+"s_069a79b9a2a344": [
+"c17",
+"patient_067_node_0.tif"
+],
+"s_06fcad4c9f1316": [
+"c17",
+"patient_098_node_4.tif"
+],
+"s_070ab1bf095c05": [
+"c17",
+"patient_058_node_1.tif"
+],
+"s_070c922b6414f3": [
+"c16",
+"tumor_089.tif"
+],
+"s_072ab6ff071d5d": [
+"c16",
+"tumor_099.tif"
+],
+"s_07d34ce6e48485": [
+"c16",
+"tumor_028.tif"
+],
+"s_082b18665d20cc": [
+"c17",
+"patient_036_node_1.tif"
+],
+"s_08a64a2c63fad1": [
+"c17",
+"patient_018_node_0.tif"
+],
+"s_08af6b4b6f9eca": [
+"c16",
+"test_031.tif"
+],
+"s_092cb09e30cfbe": [
+"c17",
+"patient_063_node_0.tif"
+],
+"s_09304e87f3e30a": [
+"c17",
+"patient_094_node_1.tif"
+],
+"s_0992c9e9c4adb5": [
+"c17",
+"patient_000_node_0.tif"
+],
+"s_0a89372d253641": [
+"c17",
+"patient_018_node_3.tif"
+],
+"s_0aa405a87ae889": [
+"c16",
+"test_037.tif"
+],
+"s_0b02adc9f0e9ee": [
+"c16",
+"test_126.tif"
+],
+"s_0b29a6235300b2": [
+"c16",
+"test_059.tif"
+],
+"s_0b59feac6fb401": [
+"c17",
+"patient_081_node_2.tif"
+],
+"s_0b63d59fb9cae6": [
+"c16",
+"normal_132.tif"
+],
+"s_0b70f89d28918c": [
+"c17",
+"patient_008_node_3.tif"
+],
+"s_0b8daf58f8ed25": [
+"c17",
+"patient_038_node_3.tif"
+],
+"s_0bbc10b46ecd08": [
+"c17",
+"patient_043_node_3.tif"
+],
+"s_0bef28a462a5b6": [
+"c16",
+"normal_038.tif"
+],
+"s_0bfa1f47ebe47d": [
+"c16",
+"test_035.tif"
+],
+"s_0c3437df6abe6c": [
+"c17",
+"patient_035_node_3.tif"
+],
+"s_0c36853506ce90": [
+"c16",
+"normal_133.tif"
+],
+"s_0c6d7adbe753ae": [
+"c16",
+"tumor_041.tif"
+],
+"s_0c85a8120d6d7c": [
+"c16",
+"tumor_008.tif"
+],
+"s_0c92a39e858475": [
+"c16",
+"test_116.tif"
+],
+"s_0d0f27810a95bc": [
+"c16",
+"test_024.tif"
+],
+"s_0d655ba04f0c17": [
+"c16",
+"test_098.tif"
+],
+"s_0df0f1046c0a5a": [
+"c17",
+"patient_036_node_3.tif"
+],
+"s_0f2f2c759efd06": [
+"c16",
+"tumor_016.tif"
+],
+"s_0f5871fa3e4da7": [
+"c17",
+"patient_010_node_2.tif"
+],
+"s_0fbce18e64189a": [
+"c16",
+"tumor_051.tif"
+],
+"s_0fec58bb1da614": [
+"c17",
+"patient_011_node_4.tif"
+],
+"s_1024f0c7c0b525": [
+"c16",
+"test_029.tif"
+],
+"s_10ae3f38719ccf": [
+"c17",
+"patient_007_node_4.tif"
+],
+"s_1126df76177060": [
+"c17",
+"patient_081_node_3.tif"
+],
+"s_1167d2acda9797": [
+"c17",
+"patient_079_node_3.tif"
+],
+"s_121d1671a8711f": [
+"c17",
+"patient_061_node_0.tif"
+],
+"s_1227e80234be13": [
+"c16",
+"test_067.tif"
+],
+"s_12440811bc8ff3": [
+"c17",
+"patient_044_node_4.tif"
+],
+"s_124b6d3252a4c8": [
+"c16",
+"test_119.tif"
+],
+"s_127be7464653a1": [
+"c17",
+"patient_029_node_4.tif"
+],
+"s_130261db33ed3d": [
+"c17",
+"patient_043_node_1.tif"
+],
+"s_1313b6fda4711e": [
+"c17",
+"patient_050_node_0.tif"
+],
+"s_1331d46656ebfb": [
+"c17",
+"patient_000_node_1.tif"
+],
+"s_135b6f951b4090": [
+"c16",
+"normal_102.tif"
+],
+"s_142747e62b5758": [
+"c16",
+"test_127.tif"
+],
+"s_144d52e4ef2f85": [
+"c17",
+"patient_087_node_2.tif"
+],
+"s_150cd39f0f5928": [
+"c16",
+"normal_138.tif"
+],
+"s_153e0f53871fee": [
+"c16",
+"tumor_106.tif"
+],
+"s_1591068f8c48f4": [
+"c17",
+"patient_088_node_2.tif"
+],
+"s_1604ceaf0f1edc": [
+"c17",
+"patient_002_node_2.tif"
+],
+"s_161534ee760de8": [
+"c17",
+"patient_060_node_1.tif"
+],
+"s_165a30abbebd03": [
+"c17",
+"patient_000_node_2.tif"
+],
+"s_16a4c2eb1f2da6": [
+"c17",
+"patient_059_node_4.tif"
+],
+"s_16b21dc8a3d829": [
+"c17",
+"patient_075_node_2.tif"
+],
+"s_179f95e23e7c55": [
+"c17",
+"patient_017_node_0.tif"
+],
+"s_17edd4af8146ea": [
+"c16",
+"test_117.tif"
+],
+"s_180365a3a78ce6": [
+"c16",
+"normal_047.tif"
+],
+"s_1817cd6074ec76": [
+"c17",
+"patient_054_node_0.tif"
+],
+"s_189e47d1eb744f": [
+"c16",
+"test_070.tif"
+],
+"s_18b8e657d55f9f": [
+"c17",
+"patient_056_node_4.tif"
+],
+"s_197c49923b4e9d": [
+"c17",
+"patient_045_node_4.tif"
+],
+"s_197fee56d86b0b": [
+"c17",
+"patient_012_node_4.tif"
+],
+"s_19f97f25641879": [
+"c16",
+"test_033.tif"
+],
+"s_1a347711786bce": [
+"c17",
+"patient_042_node_0.tif"
+],
+"s_1adc836668e164": [
+"c16",
+"normal_006.tif"
+],
+"s_1ae9236afbe01b": [
+"c17",
+"patient_077_node_3.tif"
+],
+"s_1ae9e210f04d82": [
+"c17",
+"patient_088_node_3.tif"
+],
+"s_1b2f64755e5548": [
+"c17",
+"patient_040_node_0.tif"
+],
+"s_1ba92b57c75442": [
+"c17",
+"patient_032_node_4.tif"
+],
+"s_1be485212e263f": [
+"c17",
+"patient_082_node_0.tif"
+],
+"s_1bf9adab72155e": [
+"c16",
+"test_122.tif"
+],
+"s_1c3cc458a382e5": [
+"c16",
+"normal_085.tif"
+],
+"s_1c7d3cab5429e3": [
+"c17",
+"patient_071_node_2.tif"
+],
+"s_1cb78e27e975a3": [
+"c16",
+"tumor_017.tif"
+],
+"s_1d1c5f4ac17db5": [
+"c16",
+"normal_136.tif"
+],
+"s_1d1e24f050efde": [
+"c16",
+"normal_112.tif"
+],
+"s_1e2eac491ce4eb": [
+"c16",
+"test_093.tif"
+],
+"s_1e3b104349ae02": [
+"c16",
+"tumor_073.tif"
+],
+"s_1e445ee959e90a": [
+"c16",
+"normal_011.tif"
+],
+"s_1e5a43075a5b3f": [
+"c16",
+"normal_056.tif"
+],
+"s_1e63ee804c4175": [
+"c17",
+"patient_014_node_0.tif"
+],
+"s_1eb8788231d28f": [
+"c17",
+"patient_039_node_1.tif"
+],
+"s_1f615335f5e7e4": [
+"c17",
+"patient_033_node_4.tif"
+],
+"s_1fa3392f96e81b": [
+"c17",
+"patient_092_node_3.tif"
+],
+"s_1fad402519e3e7": [
+"c16",
+"tumor_042.tif"
+],
+"s_1fee6e48ed0405": [
+"c16",
+"test_061.tif"
+],
+"s_1ff45d37421010": [
+"c17",
+"patient_064_node_1.tif"
+],
+"s_1ff7ca526aee46": [
+"c17",
+"patient_003_node_1.tif"
+],
+"s_20151fc33571dd": [
+"c17",
+"patient_022_node_0.tif"
+],
+"s_20918a2c6bd068": [
+"c17",
+"patient_097_node_4.tif"
+],
+"s_20c92fd69d0c64": [
+"c17",
+"patient_085_node_2.tif"
+],
+"s_20e374e9f4efe7": [
+"c16",
+"normal_093.tif"
+],
+"s_2166bab4246621": [
+"c16",
+"test_053.tif"
+],
+"s_21b9401dad1a7e": [
+"c17",
+"patient_036_node_4.tif"
+],
+"s_21f07f2b2ac550": [
+"c16",
+"normal_045.tif"
+],
+"s_227a0f7e6b77eb": [
+"c17",
+"patient_070_node_4.tif"
+],
+"s_229315bdcbbbd1": [
+"c17",
+"patient_038_node_2.tif"
+],
+"s_22f7da3a81176c": [
+"c16",
+"test_089.tif"
+],
+"s_2304db3377211c": [
+"c16",
+"normal_134.tif"
+],
+"s_23143c94b4ab71": [
+"c17",
+"patient_072_node_0.tif"
+],
+"s_23707037225aad": [
+"c17",
+"patient_019_node_0.tif"
+],
+"s_237a6e959a5f23": [
+"c16",
+"test_077.tif"
+],
+"s_23df7e0e56c55b": [
+"c17",
+"patient_027_node_1.tif"
+],
+"s_241486332562c8": [
+"c17",
+"patient_082_node_4.tif"
+],
+"s_245a522c523b5b": [
+"c17",
+"patient_099_node_3.tif"
+],
+"s_24645ea29efcce": [
+"c17",
+"patient_029_node_2.tif"
+],
+"s_247704f835223b": [
+"c16",
+"normal_031.tif"
+],
+"s_248077e8f37130": [
+"c17",
+"patient_089_node_0.tif"
+],
+"s_254d707ac8260c": [
+"c17",
+"patient_050_node_2.tif"
+],
+"s_25514c21b706c5": [
+"c17",
+"patient_047_node_1.tif"
+],
+"s_2558fe5506a9a1": [
+"c17",
+"patient_054_node_1.tif"
+],
+"s_25f0016e5441a3": [
+"c17",
+"patient_039_node_0.tif"
+],
+"s_25f3ebb1c20cda": [
+"c17",
+"patient_079_node_4.tif"
+],
+"s_282744d1c4c2f0": [
+"c17",
+"patient_068_node_2.tif"
+],
+"s_2883c1ee607dda": [
+"c16",
+"tumor_020.tif"
+],
+"s_29308dc6c60576": [
+"c16",
+"normal_026.tif"
+],
+"s_294e4afaa9b116": [
+"c16",
+"test_078.tif"
+],
+"s_2951105849432e": [
+"c17",
+"patient_059_node_2.tif"
+],
+"s_29636b371ee6b0": [
+"c16",
+"tumor_037.tif"
+],
+"s_296e25d7e21e05": [
+"c16",
+"test_004.tif"
+],
+"s_297ca464b554c1": [
+"c17",
+"patient_006_node_1.tif"
+],
+"s_2a2e83ffa5022d": [
+"c16",
+"normal_048.tif"
+],
+"s_2a5cade8554222": [
+"c17",
+"patient_065_node_1.tif"
+],
+"s_2a9702d90408ed": [
+"c17",
+"patient_020_node_4.tif"
+],
+"s_2ae9354eec5537": [
+"c17",
+"patient_047_node_0.tif"
+],
+"s_2b22a770ae9f5f": [
+"c17",
+"patient_037_node_4.tif"
+],
+"s_2b4ee2df11fbf9": [
+"c16",
+"normal_060.tif"
+],
+"s_2bc6e957e7bc81": [
+"c16",
+"normal_020.tif"
+],
+"s_2bd47169ac0592": [
+"c16",
+"tumor_007.tif"
+],
+"s_2bdcc0c4519e1c": [
+"c16",
+"normal_064.tif"
+],
+"s_2bfd0da8717381": [
+"c17",
+"patient_098_node_1.tif"
+],
+"s_2c2189c9ed479d": [
+"c16",
+"normal_043.tif"
+],
+"s_2c5d77b9555ca4": [
+"c16",
+"normal_125.tif"
+],
+"s_2c9dfe6193fcd3": [
+"c16",
+"normal_111.tif"
+],
+"s_2cb7426060ca7a": [
+"c16",
+"tumor_104.tif"
+],
+"s_2ce2000cf2dce8": [
+"c17",
+"patient_057_node_0.tif"
+],
+"s_2da3aeeec4bd71": [
+"c17",
+"patient_066_node_1.tif"
+],
+"s_2db3787da825cb": [
+"c16",
+"normal_095.tif"
+],
+"s_2dbd026245c16b": [
+"c17",
+"patient_056_node_0.tif"
+],
+"s_2dc24be0af114c": [
+"c17",
+"patient_059_node_0.tif"
+],
+"s_2de3bde9070049": [
+"c17",
+"patient_087_node_1.tif"
+],
+"s_2e4a05aa8a4b15": [
+"c17",
+"patient_078_node_0.tif"
+],
+"s_2e7bfac1942a7a": [
+"c17",
+"patient_052_node_0.tif"
+],
+"s_2e83ec19b3ba6c": [
+"c17",
+"patient_008_node_1.tif"
+],
+"s_2e9d0396ff256b": [
+"c17",
+"patient_098_node_0.tif"
+],
+"s_2ed84d7e215cdb": [
+"c16",
+"normal_097.tif"
+],
+"s_2f316d918af342": [
+"c16",
+"normal_126.tif"
+],
+"s_2f748b5e114426": [
+"c17",
+"patient_025_node_2.tif"
+],
+"s_2fb8993b96fb25": [
+"c16",
+"normal_153.tif"
+],
+"s_2fdf0c1ffeb4a4": [
+"c17",
+"patient_070_node_0.tif"
+],
+"s_313a22d44254ac": [
+"c17",
+"patient_008_node_2.tif"
+],
+"s_31514f47f99442": [
+"c16",
+"normal_104.tif"
+],
+"s_31635d6567f319": [
+"c17",
+"patient_094_node_4.tif"
+],
+"s_319a0d4c2974b3": [
+"c16",
+"tumor_091.tif"
+],
+"s_31a2c831b62228": [
+"c17",
+"patient_000_node_3.tif"
+],
+"s_32eadf24f3bd75": [
+"c16",
+"normal_128.tif"
+],
+"s_3304013c160994": [
+"c17",
+"patient_089_node_4.tif"
+],
+"s_334edc51bb53ad": [
+"c17",
+"patient_076_node_3.tif"
+],
+"s_33cd2a1b1928a1": [
+"c16",
+"test_112.tif"
+],
+"s_33d08d15c85fef": [
+"c17",
+"patient_009_node_0.tif"
+],
+"s_34143ac6508af8": [
+"c17",
+"patient_099_node_1.tif"
+],
+"s_3433bd85a7cc6d": [
+"c17",
+"patient_085_node_0.tif"
+],
+"s_349cf46754555d": [
+"c16",
+"tumor_006.tif"
+],
+"s_3532af953baf02": [
+"c16",
+"test_105.tif"
+],
+"s_35ee57e944eba8": [
+"c17",
+"patient_017_node_4.tif"
+],
+"s_36a12873439a54": [
+"c17",
+"patient_015_node_3.tif"
+],
+"s_3716b6cded574e": [
+"c16",
+"test_121.tif"
+],
+"s_373d0507fd7849": [
+"c17",
+"patient_099_node_4.tif"
+],
+"s_373db9c044fe1e": [
+"c17",
+"patient_096_node_3.tif"
+],
+"s_37b90a1a5b3190": [
+"c17",
+"patient_070_node_1.tif"
+],
+"s_3859812269b198": [
+"c17",
+"patient_053_node_0.tif"
+],
+"s_386c264164890b": [
+"c17",
+"patient_071_node_3.tif"
+],
+"s_38a7dc5940a28b": [
+"c17",
+"patient_002_node_0.tif"
+],
+"s_39411599201287": [
+"c17",
+"patient_009_node_4.tif"
+],
+"s_39b748967882fd": [
+"c17",
+"patient_048_node_0.tif"
+],
+"s_39eb155e1afea3": [
+"c16",
+"normal_019.tif"
+],
+"s_3a640669e95a48": [
+"c16",
+"test_017.tif"
+],
+"s_3a696dd8e8c366": [
+"c16",
+"test_060.tif"
+],
+"s_3a932daa74441f": [
+"c16",
+"test_091.tif"
+],
+"s_3ab6059c6f0a7b": [
+"c17",
+"patient_030_node_4.tif"
+],
+"s_3aff9d9640ece1": [
+"c16",
+"normal_040.tif"
+],
+"s_3b17e6936db3cc": [
+"c17",
+"patient_070_node_3.tif"
+],
+"s_3b34661efc4ee0": [
+"c17",
+"patient_054_node_4.tif"
+],
+"s_3b4b3e536361c0": [
+"c17",
+"patient_009_node_3.tif"
+],
+"s_3bf367e2aad7fb": [
+"c17",
+"patient_092_node_1.tif"
+],
+"s_3c1a46e72e1ac0": [
+"c17",
+"patient_083_node_4.tif"
+],
+"s_3c216f0f4cf895": [
+"c17",
+"patient_010_node_0.tif"
+],
+"s_3c378b7c05944a": [
+"c16",
+"normal_106.tif"
+],
+"s_3ced1f2b02e299": [
+"c17",
+"patient_034_node_1.tif"
+],
+"s_3d01b54bae67c1": [
+"c17",
+"patient_041_node_2.tif"
+],
+"s_3dc512f1d4d41c": [
+"c17",
+"patient_024_node_1.tif"
+],
+"s_3df8762bbca644": [
+"c16",
+"normal_022.tif"
+],
+"s_3e5f2863106fee": [
+"c17",
+"patient_067_node_1.tif"
+],
+"s_3e6bde8f97da82": [
+"c17",
+"patient_024_node_4.tif"
+],
+"s_3ecef47d81437f": [
+"c17",
+"patient_075_node_0.tif"
+],
+"s_3ee416b78d1b04": [
+"c16",
+"test_019.tif"
+],
+"s_3ee9d4db55c6f1": [
+"c17",
+"patient_050_node_1.tif"
+],
+"s_3f01a98e2599ac": [
+"c16",
+"test_022.tif"
+],
+"s_3f35dea21dcd8d": [
+"c17",
+"patient_003_node_3.tif"
+],
+"s_3fa5fa0171d58d": [
+"c17",
+"patient_093_node_3.tif"
+],
+"s_3fbd3592b50cf0": [
+"c17",
+"patient_017_node_1.tif"
+],
+"s_401fa0a68cee46": [
+"c17",
+"patient_091_node_2.tif"
+],
+"s_40429e1b2edf5d": [
+"c17",
+"patient_016_node_4.tif"
+],
+"s_4084eb8e8f8129": [
+"c16",
+"tumor_086.tif"
+],
+"s_40894be39d4aac": [
+"c17",
+"patient_025_node_4.tif"
+],
+"s_40914b875b35b6": [
+"c17",
+"patient_016_node_2.tif"
+],
+"s_40a5bbd0c1bc56": [
+"c17",
+"patient_011_node_2.tif"
+],
+"s_411bbf2b669b3a": [
+"c17",
+"patient_069_node_2.tif"
+],
+"s_418c0e436a8d51": [
+"c16",
+"tumor_010.tif"
+],
+"s_42c8c0522f3bab": [
+"c16",
+"tumor_015.tif"
+],
+"s_43252ce7aaa07f": [
+"c17",
+"patient_044_node_3.tif"
+],
+"s_436c82cb4df02e": [
+"c17",
+"patient_083_node_1.tif"
+],
+"s_437d124c09a962": [
+"c16",
+"tumor_049.tif"
+],
+"s_43ad8347cc1c00": [
+"c17",
+"patient_064_node_3.tif"
+],
+"s_43d7c565cd8d5b": [
+"c17",
+"patient_033_node_3.tif"
+],
+"s_43dc9370f3491e": [
+"c17",
+"patient_071_node_0.tif"
+],
+"s_442ef72c86b03b": [
+"c17",
+"patient_097_node_2.tif"
+],
+"s_446f16443e0048": [
+"c17",
+"patient_061_node_2.tif"
+],
+"s_4504aedcbb68e3": [
+"c17",
+"patient_018_node_1.tif"
+],
+"s_451b7a2a48254f": [
+"c16",
+"tumor_061.tif"
+],
+"s_45731202537438": [
+"c17",
+"patient_067_node_2.tif"
+],
+"s_4585559063ebc3": [
+"c17",
+"patient_097_node_0.tif"
+],
+"s_45d609de111083": [
+"c16",
+"tumor_081.tif"
+],
+"s_46151509d960a8": [
+"c16",
+"test_072.tif"
+],
+"s_46582f768ac328": [
+"c17",
+"patient_061_node_3.tif"
+],
+"s_46700810b1ec50": [
+"c16",
+"test_118.tif"
+],
+"s_467e4384bb0a0a": [
+"c16",
+"tumor_039.tif"
+],
+"s_46e252de20783d": [
+"c17",
+"patient_096_node_4.tif"
+],
+"s_46e3ad84299d17": [
+"c16",
+"test_062.tif"
+],
+"s_472cdc4978658a": [
+"c16",
+"tumor_035.tif"
+],
+"s_47b13964c6bfa7": [
+"c17",
+"patient_025_node_1.tif"
+],
+"s_47bf808b98b618": [
+"c16",
+"tumor_058.tif"
+],
+"s_47fb80d05592e5": [
+"c17",
+"patient_094_node_0.tif"
+],
+"s_481eb7859a95dd": [
+"c16",
+"test_052.tif"
+],
+"s_4851a59472d904": [
+"c17",
+"patient_080_node_1.tif"
+],
+"s_4879b8eb5c910c": [
+"c17",
+"patient_086_node_1.tif"
+],
+"s_490b94270f3d06": [
+"c17",
+"patient_007_node_0.tif"
+],
+"s_4965a32b3a8bab": [
+"c16",
+"tumor_078.tif"
+],
+"s_49b52dc067b32c": [
+"c17",
+"patient_001_node_3.tif"
+],
+"s_49cc82afeb755d": [
+"c17",
+"patient_096_node_0.tif"
+],
+"s_4a18f73c327c89": [
+"c16",
+"test_092.tif"
+],
+"s_4a24e4519e8810": [
+"c16",
+"tumor_068.tif"
+],
+"s_4a2c113ea39e6d": [
+"c16",
+"normal_139.tif"
+],
+"s_4a2c90654231f0": [
+"c17",
+"patient_006_node_2.tif"
+],
+"s_4b2bc4e2b583c5": [
+"c16",
+"test_068.tif"
+],
+"s_4c82b2a43f157a": [
+"c16",
+"test_096.tif"
+],
+"s_4cb04c6cc64156": [
+"c17",
+"patient_013_node_1.tif"
+],
+"s_4ccb721ab09cdc": [
+"c17",
+"patient_042_node_3.tif"
+],
+"s_4cf9fb8b910699": [
+"c17",
+"patient_015_node_2.tif"
+],
+"s_4d504e5a3fec11": [
+"c16",
+"normal_007.tif"
+],
+"s_4df72b0a83c76b": [
+"c16",
+"tumor_004.tif"
+],
+"s_4e0ed4ea260d40": [
+"c16",
+"tumor_092.tif"
+],
+"s_4e95c1901a1cb5": [
+"c17",
+"patient_098_node_3.tif"
+],
+"s_4f3e20b997cfa2": [
+"c16",
+"test_007.tif"
+],
+"s_4f8be764eb0b96": [
+"c16",
+"normal_039.tif"
+],
+"s_5004b9fb617c5f": [
+"c16",
+"normal_123.tif"
+],
+"s_5010a06e1662eb": [
+"c17",
+"patient_026_node_1.tif"
+],
+"s_5015f25ba39e16": [
+"c17",
+"patient_099_node_2.tif"
+],
+"s_502b2e6f91a01a": [
+"c16",
+"test_088.tif"
+],
+"s_50576d015a114f": [
+"c16",
+"normal_145.tif"
+],
+"s_506a276618cb43": [
+"c17",
+"patient_014_node_1.tif"
+],
+"s_50a6142c339c78": [
+"c16",
+"test_099.tif"
+],
+"s_50a89040893087": [
+"c16",
+"test_101.tif"
+],
+"s_50c577fcb1097f": [
+"c17",
+"patient_015_node_4.tif"
+],
+"s_50e1cb44513a98": [
+"c17",
+"patient_014_node_3.tif"
+],
+"s_51020ecdd35745": [
+"c16",
+"test_064.tif"
+],
+"s_5127ac259da850": [
+"c17",
+"patient_052_node_1.tif"
+],
+"s_51579bc8e5f99e": [
+"c16",
+"test_013.tif"
+],
+"s_517af1a0d634f4": [
+"c16",
+"normal_076.tif"
+],
+"s_51c3192421c872": [
+"c16",
+"tumor_075.tif"
+],
+"s_51ffdc5919fb9a": [
+"c16",
+"test_128.tif"
+],
+"s_52a719232f4d01": [
+"c16",
+"normal_142.tif"
+],
+"s_52b29180cce555": [
+"c16",
+"tumor_021.tif"
+],
+"s_52f0a133fd7e22": [
+"c16",
+"test_003.tif"
+],
+"s_5376431728242c": [
+"c17",
+"patient_060_node_4.tif"
+],
+"s_5434a48d7e5ae3": [
+"c17",
+"patient_051_node_0.tif"
+],
+"s_544b0edb6e8d9a": [
+"c17",
+"patient_057_node_1.tif"
+],
+"s_54cbf8629d22f5": [
+"c16",
+"tumor_038.tif"
+],
+"s_55681ee835595b": [
+"c16",
+"tumor_030.tif"
+],
+"s_556d061c0a0cfb": [
+"c17",
+"patient_068_node_1.tif"
+],
+"s_55792020ad1e07": [
+"c16",
+"normal_090.tif"
+],
+"s_55b804a2d209c8": [
+"c16",
+"normal_077.tif"
+],
+"s_567198857d84b9": [
+"c17",
+"patient_042_node_1.tif"
+],
+"s_567f1ef355fec2": [
+"c17",
+"patient_021_node_4.tif"
+],
+"s_56a100291a226a": [
+"c17",
+"patient_027_node_0.tif"
+],
+"s_56abcc756b9f53": [
+"c17",
+"patient_069_node_3.tif"
+],
+"s_5723606dd09669": [
+"c17",
+"patient_012_node_0.tif"
+],
+"s_5784c877ce65f7": [
+"c17",
+"patient_095_node_2.tif"
+],
+"s_578fff65c2e762": [
+"c17",
+"patient_032_node_1.tif"
+],
+"s_579b3d3643785c": [
+"c17",
+"patient_007_node_2.tif"
+],
+"s_588e845b2b28e7": [
+"c16",
+"normal_159.tif"
+],
+"s_58a9f5a506d6a4": [
+"c17",
+"patient_014_node_4.tif"
+],
+"s_58f612f635c06e": [
+"c17",
+"patient_016_node_0.tif"
+],
+"s_595943c576cbf5": [
+"c17",
+"patient_074_node_0.tif"
+],
+"s_599e7b412c7fa6": [
+"c17",
+"patient_021_node_3.tif"
+],
+"s_5a068b0ef27a7c": [
+"c16",
+"tumor_057.tif"
+],
+"s_5a5fada6155f76": [
+"c16",
+"normal_082.tif"
+],
+"s_5a6914dabae5d8": [
+"c17",
+"patient_057_node_4.tif"
+],
+"s_5adc4d6816c0e8": [
+"c16",
+"test_021.tif"
+],
+"s_5b8c1104dadac2": [
+"c16",
+"test_087.tif"
+],
+"s_5ba6c514c26d9e": [
+"c16",
+"normal_147.tif"
+],
+"s_5bb61f6538f205": [
+"c16",
+"tumor_060.tif"
+],
+"s_5be74987e49740": [
+"c17",
+"patient_030_node_3.tif"
+],
+"s_5d8b75ce588f8f": [
+"c16",
+"normal_152.tif"
+],
+"s_5dd44d6f1749e4": [
+"c17",
+"patient_033_node_2.tif"
+],
+"s_5e8c91aa1a0385": [
+"c16",
+"test_123.tif"
+],
+"s_5e93081ac421ed": [
+"c16",
+"normal_059.tif"
+],
+"s_5ecec3015ae08f": [
+"c16",
+"test_074.tif"
+],
+"s_5ee433de98e123": [
+"c16",
+"tumor_055.tif"
+],
+"s_5efcd378109a29": [
+"c16",
+"tumor_084.tif"
+],
+"s_5f5ab247376274": [
+"c16",
+"tumor_072.tif"
+],
+"s_5f89072f8b7051": [
+"c17",
+"patient_043_node_2.tif"
+],
+"s_5fd859c807a2e1": [
+"c16",
+"normal_098.tif"
+],
+"s_6000ce8a0f840c": [
+"c17",
+"patient_028_node_1.tif"
+],
+"s_60aa694bae9103": [
+"c16",
+"normal_071.tif"
+],
+"s_60ba20e7cba5f6": [
+"c17",
+"patient_017_node_3.tif"
+],
+"s_60d5f2d2825cb8": [
+"c17",
+"patient_044_node_2.tif"
+],
+"s_60eaa98f6f9708": [
+"c16",
+"tumor_024.tif"
+],
+"s_6139f71b918174": [
+"c16",
+"normal_078.tif"
+],
+"s_61a7f049692fc1": [
+"c17",
+"patient_094_node_2.tif"
+],
+"s_620d30875c0f23": [
+"c17",
+"patient_075_node_4.tif"
+],
+"s_624a6bdfd0aa24": [
+"c17",
+"patient_011_node_3.tif"
+],
+"s_6254a456a110fb": [
+"c17",
+"patient_081_node_1.tif"
+],
+"s_625b13f60ac821": [
+"c17",
+"patient_086_node_0.tif"
+],
+"s_62bcf4c0943b32": [
+"c17",
+"patient_034_node_2.tif"
+],
+"s_62eb6d2e9c4b31": [
+"c16",
+"normal_058.tif"
+],
+"s_62eeb59baabe36": [
+"c16",
+"normal_158.tif"
+],
+"s_62f23355e074b1": [
+"c17",
+"patient_093_node_0.tif"
+],
+"s_630eabb6eb0fe0": [
+"c16",
+"tumor_056.tif"
+],
+"s_6363e7560b5634": [
+"c17",
+"patient_037_node_0.tif"
+],
+"s_645584f6544606": [
+"c17",
+"patient_088_node_4.tif"
+],
+"s_64bf783af56387": [
+"c16",
+"test_108.tif"
+],
+"s_6517bc66864d85": [
+"c17",
+"patient_084_node_3.tif"
+],
+"s_656f996b547c25": [
+"c17",
+"patient_008_node_0.tif"
+],
+"s_6594b6f92d3add": [
+"c17",
+"patient_026_node_0.tif"
+],
+"s_65c738a1170843": [
+"c16",
+"normal_021.tif"
+],
+"s_6635cec9326d74": [
+"c17",
+"patient_023_node_1.tif"
+],
+"s_66386c092ad87a": [
+"c17",
+"patient_048_node_3.tif"
+],
+"s_668ded37b4b08e": [
+"c17",
+"patient_078_node_1.tif"
+],
+"s_6771cf6f2e3eb7": [
+"c16",
+"normal_055.tif"
+],
+"s_679dbbbbc26de5": [
+"c17",
+"patient_019_node_1.tif"
+],
+"s_689eb34a3697f0": [
+"c16",
+"test_005.tif"
+],
+"s_6909d2be89cccd": [
+"c16",
+"normal_116.tif"
+],
+"s_69439acfe7c594": [
+"c16",
+"test_012.tif"
+],
+"s_694bd00eb2fe1a": [
+"c16",
+"tumor_063.tif"
+],
+"s_6998b43e49bad6": [
+"c17",
+"patient_034_node_0.tif"
+],
+"s_69a263945350d0": [
+"c16",
+"tumor_065.tif"
+],
+"s_69abda34049114": [
+"c17",
+"patient_090_node_1.tif"
+],
+"s_69f6b5646ec0fd": [
+"c17",
+"patient_032_node_0.tif"
+],
+"s_6a3706401d84ca": [
+"c16",
+"tumor_025.tif"
+],
+"s_6ab9fdfa5e2ec5": [
+"c16",
+"tumor_090.tif"
+],
+"s_6ac0401c585cb7": [
+"c16",
+"test_011.tif"
+],
+"s_6b5945783c0b0c": [
+"c16",
+"test_020.tif"
+],
+"s_6b9a6ab2c5c880": [
+"c16",
+"tumor_036.tif"
+],
+"s_6c02dd52409741": [
+"c17",
+"patient_090_node_0.tif"
+],
+"s_6c36498f802058": [
+"c17",
+"patient_013_node_2.tif"
+],
+"s_6c8a19e662be11": [
+"c17",
+"patient_004_node_0.tif"
+],
+"s_6ca24552539be1": [
+"c16",
+"normal_003.tif"
+],
+"s_6ca87081a1582f": [
+"c17",
+"patient_026_node_4.tif"
+],
+"s_6cdb52fe41a13e": [
+"c17",
+"patient_026_node_3.tif"
+],
+"s_6d11557a4b851f": [
+"c16",
+"test_080.tif"
+],
+"s_6d5f50886e628f": [
+"c17",
+"patient_086_node_2.tif"
+],
+"s_6d690064d79beb": [
+"c17",
+"patient_029_node_1.tif"
+],
+"s_6dcc38800df468": [
+"c16",
+"test_130.tif"
+],
+"s_6e31dd70b35826": [
+"c16",
+"normal_069.tif"
+],
+"s_6e52aa83ff1a89": [
+"c17",
+"patient_048_node_2.tif"
+],
+"s_6e6a6bebca5576": [
+"c17",
+"patient_021_node_0.tif"
+],
+"s_6eb87d6ec47002": [
+"c16",
+"normal_140.tif"
+],
+"s_6ecf776c611576": [
+"c17",
+"patient_056_node_2.tif"
+],
+"s_6fb9e9bf280757": [
+"c17",
+"patient_079_node_0.tif"
+],
+"s_6fff34e655d3db": [
+"c17",
+"patient_031_node_1.tif"
+],
+"s_70a59a668dee05": [
+"c16",
+"test_039.tif"
+],
+"s_70b65efa5625ff": [
+"c16",
+"test_018.tif"
+],
+"s_7143cfed051967": [
+"c17",
+"patient_084_node_2.tif"
+],
+"s_722d4857142b0a": [
+"c16",
+"test_102.tif"
+],
+"s_722e88c783e45e": [
+"c17",
+"patient_020_node_1.tif"
+],
+"s_723e1f0652e1c4": [
+"c17",
+"patient_072_node_2.tif"
+],
+"s_724c5227789358": [
+"c17",
+"patient_041_node_0.tif"
+],
+"s_72a809c7cb6ccd": [
+"c17",
+"patient_049_node_1.tif"
+],
+"s_72a90c844a3385": [
+"c17",
+"patient_071_node_1.tif"
+],
+"s_73de9dd7262d41": [
+"c16",
+"test_115.tif"
+],
+"s_7400b5a89c4dcc": [
+"c16",
+"test_002.tif"
+],
+"s_742d0010373e3d": [
+"c17",
+"patient_039_node_4.tif"
+],
+"s_74a7ad641f5399": [
+"c16",
+"test_076.tif"
+],
+"s_750ca8ad6975fd": [
+"c16",
+"test_097.tif"
+],
+"s_752752023a50cc": [
+"c16",
+"normal_025.tif"
+],
+"s_75f2e18f5a9880": [
+"c17",
+"patient_016_node_3.tif"
+],
+"s_764ccaebfe11be": [
+"c17",
+"patient_028_node_4.tif"
+],
+"s_7683e613fe1c88": [
+"c17",
+"patient_046_node_3.tif"
+],
+"s_76f70d52269981": [
+"c17",
+"patient_093_node_1.tif"
+],
+"s_77256cdb1d0778": [
+"c17",
+"patient_015_node_0.tif"
+],
+"s_772efa488f1b9b": [
+"c16",
+"normal_084.tif"
+],
+"s_773f1e92f8ff89": [
+"c17",
+"patient_053_node_2.tif"
+],
+"s_777cc0f52eea49": [
+"c17",
+"patient_062_node_3.tif"
+],
+"s_779da443fc09e4": [
+"c17",
+"patient_034_node_4.tif"
+],
+"s_780a7113251787": [
+"c17",
+"patient_074_node_2.tif"
+],
+"s_7825fe5b9b2a7b": [
+"c16",
+"normal_146.tif"
+],
+"s_7854db2038f7d8": [
+"c17",
+"patient_094_node_3.tif"
+],
+"s_790ea58bd94a98": [
+"c16",
+"tumor_076.tif"
+],
+"s_792b8b26557d0f": [
+"c16",
+"normal_094.tif"
+],
+"s_794643988f931a": [
+"c17",
+"patient_049_node_2.tif"
+],
+"s_7972117a21d3fe": [
+"c17",
+"patient_074_node_4.tif"
+],
+"s_79a379a89395d2": [
+"c16",
+"normal_035.tif"
+],
+"s_79b52435a56571": [
+"c16",
+"test_016.tif"
+],
+"s_79c15e8a8364fc": [
+"c17",
+"patient_013_node_4.tif"
+],
+"s_79e8e30503b5b7": [
+"c17",
+"patient_088_node_1.tif"
+],
+"s_7a563d6473bc34": [
+"c17",
+"patient_058_node_2.tif"
+],
+"s_7a868ad5773ccc": [
+"c16",
+"test_055.tif"
+],
+"s_7b12804ff2c971": [
+"c16",
+"normal_149.tif"
+],
+"s_7b9e98b487cc5e": [
+"c17",
+"patient_058_node_4.tif"
+],
+"s_7ba94c18e51fa3": [
+"c16",
+"normal_091.tif"
+],
+"s_7c4718448b7b45": [
+"c17",
+"patient_006_node_0.tif"
+],
+"s_7c4e8e9cd3f92c": [
+"c16",
+"tumor_074.tif"
+],
+"s_7cf9a509b90f52": [
+"c16",
+"normal_052.tif"
+],
+"s_7d05aef1034da8": [
+"c16",
+"normal_108.tif"
+],
+"s_7d159081878271": [
+"c16",
+"tumor_044.tif"
+],
+"s_7d25fb6cc9ddb6": [
+"c17",
+"patient_052_node_2.tif"
+],
+"s_7d5d87ec0017ac": [
+"c17",
+"patient_064_node_0.tif"
+],
+"s_7dc7c527f9cf80": [
+"c17",
+"patient_052_node_3.tif"
+],
+"s_7e37aeb20d4186": [
+"c16",
+"tumor_095.tif"
+],
+"s_7e9580abdb4b49": [
+"c17",
+"patient_022_node_2.tif"
+],
+"s_7ebf38a8fc529d": [
+"c16",
+"test_104.tif"
+],
+"s_7f7cfcf1bf40e6": [
+"c17",
+"patient_085_node_4.tif"
+],
+"s_7faf2675fc276c": [
+"c16",
+"tumor_087.tif"
+],
+"s_7fafb71886a4ea": [
+"c16",
+"tumor_093.tif"
+],
+"s_7fca1c055fc1c4": [
+"c17",
+"patient_089_node_3.tif"
+],
+"s_7fe260fe3aab20": [
+"c17",
+"patient_096_node_1.tif"
+],
+"s_809f8fdd5ee676": [
+"c17",
+"patient_021_node_1.tif"
+],
+"s_80d11fc77c64b2": [
+"c16",
+"test_027.tif"
+],
+"s_80debb9e79037a": [
+"c16",
+"normal_121.tif"
+],
+"s_818780b65a9e0a": [
+"c17",
+"patient_097_node_1.tif"
+],
+"s_819bc480b4997f": [
+"c17",
+"patient_037_node_2.tif"
+],
+"s_81bf867d270807": [
+"c17",
+"patient_013_node_3.tif"
+],
+"s_81db91d6d82a92": [
+"c17",
+"patient_028_node_2.tif"
+],
+"s_824966c8c0de89": [
+"c16",
+"normal_089.tif"
+],
+"s_8353f740d3ed09": [
+"c16",
+"normal_141.tif"
+],
+"s_839b9fc1d9d737": [
+"c17",
+"patient_053_node_3.tif"
+],
+"s_83e73432efd178": [
+"c16",
+"normal_105.tif"
+],
+"s_841837cacfb054": [
+"c16",
+"normal_002.tif"
+],
+"s_841dbe9baa2ca3": [
+"c16",
+"tumor_071.tif"
+],
+"s_843a386ff3e99e": [
+"c16",
+"tumor_103.tif"
+],
+"s_84af4ba2d79a3b": [
+"c17",
+"patient_001_node_0.tif"
+],
+"s_8591d01636bc7a": [
+"c16",
+"tumor_029.tif"
+],
+"s_85c4e283750bad": [
+"c17",
+"patient_012_node_3.tif"
+],
+"s_85c731e4563d8a": [
+"c17",
+"patient_073_node_2.tif"
+],
+"s_86bef4c2791cd3": [
+"c16",
+"normal_012.tif"
+],
+"s_873d5d99983c08": [
+"c17",
+"patient_091_node_3.tif"
+],
+"s_88426bf608acde": [
+"c17",
+"patient_001_node_1.tif"
+],
+"s_88fd18d96dd201": [
+"c17",
+"patient_068_node_3.tif"
+],
+"s_892077a73e529e": [
+"c17",
+"patient_093_node_4.tif"
+],
+"s_8934e80fcb4f38": [
+"c17",
+"patient_073_node_0.tif"
+],
+"s_893e7cd9bfcdb7": [
+"c16",
+"test_046.tif"
+],
+"s_89433f7b57eaab": [
+"c17",
+"patient_082_node_3.tif"
+],
+"s_8aae18ae271f5f": [
+"c17",
+"patient_025_node_0.tif"
+],
+"s_8afc0a5f1dc6d5": [
+"c17",
+"patient_063_node_2.tif"
+],
+"s_8b37a1041b6e74": [
+"c17",
+"patient_040_node_2.tif"
+],
+"s_8ba2fe8f693a7c": [
+"c17",
+"patient_012_node_2.tif"
+],
+"s_8c06e915ff9ad1": [
+"c17",
+"patient_032_node_2.tif"
+],
+"s_8c5f14e407dbcc": [
+"c16",
+"normal_053.tif"
+],
+"s_8d4347b89821d3": [
+"c17",
+"patient_019_node_4.tif"
+],
+"s_8e92b6cb48da39": [
+"c17",
+"patient_041_node_4.tif"
+],
+"s_8f2f285081cf8e": [
+"c16",
+"test_129.tif"
+],
+"s_8f308d328c3020": [
+"c17",
+"patient_049_node_4.tif"
+],
+"s_8f3de3fed9156e": [
+"c17",
+"patient_005_node_1.tif"
+],
+"s_8f46fe861ef7fe": [
+"c16",
+"tumor_102.tif"
+],
+"s_8f86d360bd3218": [
+"c16",
+"tumor_045.tif"
+],
+"s_8fc5036eaf8088": [
+"c17",
+"patient_020_node_0.tif"
+],
+"s_8fdfd98510bd8f": [
+"c17",
+"patient_002_node_3.tif"
+],
+"s_8ff555c05df19a": [
+"c16",
+"test_094.tif"
+],
+"s_90f1e5bbdd73d1": [
+"c16",
+"tumor_088.tif"
+],
+"s_915a2dce42396b": [
+"c17",
+"patient_041_node_1.tif"
+],
+"s_916b1ca8c6df16": [
+"c17",
+"patient_022_node_1.tif"
+],
+"s_918a11b7bb3f33": [
+"c17",
+"patient_042_node_2.tif"
+],
+"s_91e59218d6ff46": [
+"c17",
+"patient_064_node_2.tif"
+],
+"s_9239c4e30548c0": [
+"c17",
+"patient_088_node_0.tif"
+],
+"s_928ebd48ca6052": [
+"c16",
+"test_075.tif"
+],
+"s_929ebc516d3a34": [
+"c17",
+"patient_002_node_1.tif"
+],
+"s_92b2ebbcac68fb": [
+"c17",
+"patient_060_node_0.tif"
+],
+"s_92fb2696bcaa5b": [
+"c16",
+"normal_068.tif"
+],
+"s_92fe22eb5a204f": [
+"c17",
+"patient_057_node_2.tif"
+],
+"s_9366ee0f5d3c1a": [
+"c17",
+"patient_069_node_0.tif"
+],
+"s_93b4d210faf6f7": [
+"c16",
+"normal_046.tif"
+],
+"s_940b9be0f876dd": [
+"c16",
+"tumor_019.tif"
+],
+"s_94593cd59dc45f": [
+"c17",
+"patient_060_node_3.tif"
+],
+"s_94aaeb8e299a6a": [
+"c17",
+"patient_019_node_3.tif"
+],
+"s_94b019d2280d83": [
+"c16",
+"test_120.tif"
+],
+"s_94ba91293b80ac": [
+"c17",
+"patient_078_node_2.tif"
+],
+"s_94c4bb13202ad1": [
+"c17",
+"patient_063_node_1.tif"
+],
+"s_94e084a63cdb9d": [
+"c17",
+"patient_033_node_0.tif"
+],
+"s_9557e8b9ddbec5": [
+"c16",
+"test_028.tif"
+],
+"s_956f1801a16fc7": [
+"c16",
+"tumor_013.tif"
+],
+"s_957d6e746579f3": [
+"c16",
+"normal_063.tif"
+],
+"s_95c9a68b08b430": [
+"c16",
+"normal_081.tif"
+],
+"s_96a4a2d9083f03": [
+"c17",
+"patient_077_node_4.tif"
+],
+"s_96a91434cb2e18": [
+"c16",
+"test_065.tif"
+],
+"s_96d9790ea7def3": [
+"c16",
+"normal_155.tif"
+],
+"s_979cb25b3a72c2": [
+"c16",
+"tumor_109.tif"
+],
+"s_97bf8d44d2f604": [
+"c17",
+"patient_087_node_4.tif"
+],
+"s_97e929197e08c7": [
+"c16",
+"test_113.tif"
+],
+"s_983da46f1ef81a": [
+"c16",
+"test_069.tif"
+],
+"s_98745f93460a96": [
+"c17",
+"patient_048_node_1.tif"
+],
+"s_9927ad0d56f5c5": [
+"c17",
+"patient_031_node_2.tif"
+],
+"s_997a846dcba785": [
+"c17",
+"patient_090_node_3.tif"
+],
+"s_99eb78bacfb2ea": [
+"c16",
+"normal_070.tif"
+],
+"s_9a1de9a964a4e8": [
+"c17",
+"patient_027_node_2.tif"
+],
+"s_9a4bc7ca3c1c6b": [
+"c17",
+"patient_062_node_1.tif"
+],
+"s_9a91e2a4d56d03": [
+"c17",
+"patient_052_node_4.tif"
+],
+"s_9aae3b1bc1e6ef": [
+"c16",
+"normal_101.tif"
+],
+"s_9adde6525dce51": [
+"c17",
+"patient_059_node_1.tif"
+],
+"s_9afbf2ffe1023f": [
+"c16",
+"normal_017.tif"
+],
+"s_9b8b6ec7d15ade": [
+"c16",
+"test_043.tif"
+],
+"s_9bbb0ed8a05a9d": [
+"c17",
+"patient_003_node_0.tif"
+],
+"s_9bc9c95945a104": [
+"c17",
+"patient_032_node_3.tif"
+],
+"s_9bfec85c581174": [
+"c16",
+"normal_065.tif"
+],
+"s_9c0f7fd84b5666": [
+"c17",
+"patient_040_node_1.tif"
+],
+"s_9c68cf76c481f9": [
+"c16",
+"normal_080.tif"
+],
+"s_9c87d8e8976aeb": [
+"c17",
+"patient_005_node_2.tif"
+],
+"s_9d06c0c966bb2b": [
+"c16",
+"test_111.tif"
+],
+"s_9d7f28d448a034": [
+"c16",
+"normal_016.tif"
+],
+"s_9e3aac4ce88a35": [
+"c16",
+"tumor_001.tif"
+],
+"s_9e49dfeb0a9132": [
+"c17",
+"patient_073_node_1.tif"
+],
+"s_9e502aa1365521": [
+"c17",
+"patient_066_node_0.tif"
+],
+"s_9e5f2c4fb7ec36": [
+"c16",
+"normal_157.tif"
+],
+"s_9f0fdf4aa94fc2": [
+"c17",
+"patient_047_node_4.tif"
+],
+"s_9f1b57763aa57b": [
+"c17",
+"patient_026_node_2.tif"
+],
+"s_9f29b1ddde3ea3": [
+"c17",
+"patient_065_node_2.tif"
+],
+"s_9f3c2193ff7066": [
+"c17",
+"patient_047_node_2.tif"
+],
+"s_9fec2f8285dd52": [
+"c16",
+"test_014.tif"
+],
+"s_a00fcc9e285433": [
+"c17",
+"patient_090_node_2.tif"
+],
+"s_a10506e69cfec5": [
+"c17",
+"patient_004_node_2.tif"
+],
+"s_a13f204388e7e4": [
+"c17",
+"patient_098_node_2.tif"
+],
+"s_a1536837c170ac": [
+"c17",
+"patient_085_node_1.tif"
+],
+"s_a307e99806da11": [
+"c17",
+"patient_076_node_0.tif"
+],
+"s_a35f9ef75db3fb": [
+"c17",
+"patient_010_node_3.tif"
+],
+"s_a3926ca628ff3f": [
+"c17",
+"patient_062_node_4.tif"
+],
+"s_a46b413afdef3a": [
+"c17",
+"patient_054_node_3.tif"
+],
+"s_a478866e5b4683": [
+"c17",
+"patient_008_node_4.tif"
+],
+"s_a4ee7349b575ac": [
+"c17",
+"patient_064_node_4.tif"
+],
+"s_a53ae3c9689426": [
+"c16",
+"tumor_096.tif"
+],
+"s_a5835cd15f66cd": [
+"c17",
+"patient_033_node_1.tif"
+],
+"s_a594041a5c495d": [
+"c17",
+"patient_086_node_4.tif"
+],
+"s_a5c6ac30223383": [
+"c17",
+"patient_092_node_4.tif"
+],
+"s_a5ef9467c5b692": [
+"c17",
+"patient_005_node_4.tif"
+],
+"s_a62f9e78f29463": [
+"c17",
+"patient_013_node_0.tif"
+],
+"s_a6448aed51f053": [
+"c17",
+"patient_049_node_0.tif"
+],
+"s_a698891a874d53": [
+"c17",
+"patient_070_node_2.tif"
+],
+"s_a6bd8d35c5bb86": [
+"c16",
+"tumor_100.tif"
+],
+"s_a6d0a353de8aea": [
+"c17",
+"patient_010_node_4.tif"
+],
+"s_a6db4d110c32e0": [
+"c17",
+"patient_051_node_1.tif"
+],
+"s_a78d2e3f8007fc": [
+"c17",
+"patient_053_node_4.tif"
+],
+"s_a79cde7807e43c": [
+"c16",
+"test_083.tif"
+],
+"s_a7ce1592628410": [
+"c17",
+"patient_039_node_3.tif"
+],
+"s_a81b802b55a984": [
+"c16",
+"test_124.tif"
+],
+"s_a85892e624c468": [
+"c17",
+"patient_023_node_4.tif"
+],
+"s_a8c5dc9f94c60c": [
+"c17",
+"patient_046_node_4.tif"
+],
+"s_a8db428df7564a": [
+"c16",
+"tumor_111.tif"
+],
+"s_a9d58b1bc358a8": [
+"c17",
+"patient_080_node_4.tif"
+],
+"s_aa0a9084b9a6d1": [
+"c17",
+"patient_076_node_1.tif"
+],
+"s_aa516e5095a99e": [
+"c16",
+"test_001.tif"
+],
+"s_aa5f4e6f2fa7b7": [
+"c17",
+"patient_077_node_1.tif"
+],
+"s_aaa4e72b63835c": [
+"c17",
+"patient_091_node_0.tif"
+],
+"s_ab337f1fc462cc": [
+"c17",
+"patient_029_node_3.tif"
+],
+"s_aba9f8e9d979d2": [
+"c16",
+"normal_028.tif"
+],
+"s_abaa9e81872f84": [
+"c17",
+"patient_082_node_2.tif"
+],
+"s_abbad06858f781": [
+"c16",
+"test_026.tif"
+],
+"s_abbcdd0d76cba3": [
+"c17",
+"patient_027_node_4.tif"
+],
+"s_ac588af5106ad2": [
+"c17",
+"patient_086_node_3.tif"
+],
+"s_ac9c09e1ee8260": [
+"c16",
+"test_100.tif"
+],
+"s_acff7c5bf2c6f8": [
+"c16",
+"tumor_002.tif"
+],
+"s_ad1d61e6ec59f8": [
+"c16",
+"tumor_067.tif"
+],
+"s_ad3520e1c3def6": [
+"c16",
+"tumor_043.tif"
+],
+"s_ad6d45bba5d8d2": [
+"c16",
+"tumor_110.tif"
+],
+"s_ade13f3fe8a507": [
+"c17",
+"patient_095_node_0.tif"
+],
+"s_ae7955f61b5adf": [
+"c17",
+"patient_072_node_4.tif"
+],
+"s_aed14801bf63e5": [
+"c17",
+"patient_095_node_4.tif"
+],
+"s_af1352af465df0": [
+"c17",
+"patient_012_node_1.tif"
+],
+"s_af1deb789a48f9": [
+"c17",
+"patient_023_node_3.tif"
+],
+"s_af26bb85603e86": [
+"c17",
+"patient_004_node_4.tif"
+],
+"s_aff37253816a81": [
+"c16",
+"test_125.tif"
+],
+"s_b02f14198efdd9": [
+"c17",
+"patient_023_node_2.tif"
+],
+"s_b06fdac82368b5": [
+"c17",
+"patient_089_node_1.tif"
+],
+"s_b0a7147d5e8083": [
+"c16",
+"normal_107.tif"
+],
+"s_b0ebaa72bd89ef": [
+"c17",
+"patient_050_node_3.tif"
+],
+"s_b0ed337e460acc": [
+"c16",
+"test_090.tif"
+],
+"s_b174db4f1c1174": [
+"c17",
+"patient_058_node_0.tif"
+],
+"s_b1f5e83d75272c": [
+"c17",
+"patient_001_node_2.tif"
+],
+"s_b204e13e17d79a": [
+"c16",
+"test_023.tif"
+],
+"s_b22e8c4a16eb98": [
+"c17",
+"patient_022_node_3.tif"
+],
+"s_b26b483fcdd65f": [
+"c17",
+"patient_067_node_4.tif"
+],
+"s_b2921ec96839a3": [
+"c17",
+"patient_072_node_3.tif"
+],
+"s_b2c9769094a74f": [
+"c16",
+"normal_092.tif"
+],
+"s_b2d9a55a0c7be5": [
+"c17",
+"patient_028_node_0.tif"
+],
+"s_b3b8cb465b1026": [
+"c16",
+"normal_156.tif"
+],
+"s_b3bcc733455b02": [
+"c16",
+"test_045.tif"
+],
+"s_b405c2c6f7347c": [
+"c16",
+"test_006.tif"
+],
+"s_b4197d00fc4c77": [
+"c17",
+"patient_076_node_2.tif"
+],
+"s_b45353322b515e": [
+"c17",
+"patient_083_node_2.tif"
+],
+"s_b4ccba9cac73b6": [
+"c16",
+"normal_015.tif"
+],
+"s_b53eecb939b786": [
+"c16",
+"normal_001.tif"
+],
+"s_b59daaa8e911f0": [
+"c16",
+"tumor_064.tif"
+],
+"s_b5af54f5113142": [
+"c16",
+"test_079.tif"
+],
+"s_b5b93b4bc3aa62": [
+"c17",
+"patient_069_node_4.tif"
+],
+"s_b5ec73286fc7dd": [
+"c16",
+"tumor_101.tif"
+],
+"s_b5f3620b081cce": [
+"c16",
+"normal_079.tif"
+],
+"s_b6fb2ad9bd5366": [
+"c16",
+"test_015.tif"
+],
+"s_b710a5f52aa29b": [
+"c17",
+"patient_090_node_4.tif"
+],
+"s_b8f0ef1a1e2c5a": [
+"c17",
+"patient_043_node_0.tif"
+],
+"s_b8f437a50469d2": [
+"c17",
+"patient_079_node_1.tif"
+],
+"s_b94aba744a80b3": [
+"c16",
+"test_032.tif"
+],
+"s_b9696e8f9a3b17": [
+"c16",
+"normal_033.tif"
+],
+"s_b9ea2868b92068": [
+"c17",
+"patient_038_node_0.tif"
+],
+"s_ba1fdcae9e89cb": [
+"c16",
+"normal_131.tif"
+],
+"s_ba9a3e92198239": [
+"c16",
+"normal_014.tif"
+],
+"s_bae9d83b651234": [
+"c17",
+"patient_069_node_1.tif"
+],
+"s_bb287a800c7640": [
+"c16",
+"test_103.tif"
+],
+"s_bb69f552059a94": [
+"c17",
+"patient_061_node_1.tif"
+],
+"s_bbb56e531c61c3": [
+"c16",
+"tumor_079.tif"
+],
+"s_bbed4ff9f23f41": [
+"c16",
+"tumor_052.tif"
+],
+"s_bc2e29a2e586dd": [
+"c17",
+"patient_067_node_3.tif"
+],
+"s_bc9025838171a2": [
+"c16",
+"tumor_046.tif"
+],
+"s_bca84fdf2012fd": [
+"c16",
+"test_057.tif"
+],
+"s_bd23dcfba4b041": [
+"c16",
+"normal_124.tif"
+],
+"s_bd403fb6788a39": [
+"c17",
+"patient_080_node_3.tif"
+],
+"s_bd81a9f9ffe091": [
+"c17",
+"patient_055_node_0.tif"
+],
+"s_bd8f3a4ad3894e": [
+"c17",
+"patient_042_node_4.tif"
+],
+"s_be1afec2d71d56": [
+"c16",
+"normal_103.tif"
+],
+"s_be5f6ca48109ed": [
+"c16",
+"test_025.tif"
+],
+"s_be796be70944c2": [
+"c16",
+"tumor_012.tif"
+],
+"s_be83414f5e47ba": [
+"c16",
+"test_073.tif"
+],
+"s_bebd14d6f8b41b": [
+"c16",
+"test_056.tif"
+],
+"s_bfa23a2c328abd": [
+"c17",
+"patient_051_node_3.tif"
+],
+"s_bfa866d0f1fa79": [
+"c17",
+"patient_053_node_1.tif"
+],
+"s_bfbd5fcc466130": [
+"c17",
+"patient_009_node_2.tif"
+],
+"s_c0195abdbf982d": [
+"c17",
+"patient_040_node_3.tif"
+],
+"s_c02eae2506cdd0": [
+"c17",
+"patient_078_node_3.tif"
+],
+"s_c066589e0e46e9": [
+"c16",
+"normal_072.tif"
+],
+"s_c0d523b5f8063f": [
+"c16",
+"normal_061.tif"
+],
+"s_c1730d594dc8f5": [
+"c16",
+"tumor_107.tif"
+],
+"s_c1b64762350ce2": [
+"c17",
+"patient_091_node_1.tif"
+],
+"s_c1f1a858d0d553": [
+"c16",
+"normal_073.tif"
+],
+"s_c246f45bb70e2e": [
+"c17",
+"patient_049_node_3.tif"
+],
+"s_c24f4098ca4b19": [
+"c16",
+"normal_154.tif"
+],
+"s_c2ff7bb19eb539": [
+"c16",
+"tumor_005.tif"
+],
+"s_c333acd1848007": [
+"c17",
+"patient_054_node_2.tif"
+],
+"s_c4503012e28b3d": [
+"c17",
+"patient_095_node_1.tif"
+],
+"s_c48c40ebf85142": [
+"c17",
+"patient_097_node_3.tif"
+],
+"s_c51f3e07023dd9": [
+"c17",
+"patient_011_node_1.tif"
+],
+"s_c533777db986c9": [
+"c17",
+"patient_082_node_1.tif"
+],
+"s_c5c6d7d8f5682f": [
+"c16",
+"test_010.tif"
+],
+"s_c6334aa5d4b851": [
+"c17",
+"patient_035_node_2.tif"
+],
+"s_c64535792a6e6c": [
+"c17",
+"patient_022_node_4.tif"
+],
+"s_c65c0ad2e7f404": [
+"c16",
+"test_040.tif"
+],
+"s_c731c0ecaced7c": [
+"c16",
+"tumor_022.tif"
+],
+"s_c73c433ad30782": [
+"c17",
+"patient_060_node_2.tif"
+],
+"s_c7439c98b5ab3b": [
+"c17",
+"patient_075_node_3.tif"
+],
+"s_c7578f64d60dbe": [
+"c17",
+"patient_004_node_1.tif"
+],
+"s_c7918b81ce7e04": [
+"c16",
+"test_082.tif"
+],
+"s_c80c28354bfdfe": [
+"c16",
+"normal_041.tif"
+],
+"s_c869b530f92c4c": [
+"c17",
+"patient_083_node_0.tif"
+],
+"s_c8800e35d1a285": [
+"c16",
+"test_084.tif"
+],
+"s_c8abc8a4900167": [
+"c17",
+"patient_087_node_3.tif"
+],
+"s_c8ad55e99d753f": [
+"c16",
+"normal_119.tif"
+],
+"s_c8b3416642e75d": [
+"c16",
+"test_054.tif"
+],
+"s_c8fd9e999ff28c": [
+"c16",
+"normal_100.tif"
+],
+"s_c96aea5a5af6e0": [
+"c16",
+"test_114.tif"
+],
+"s_c9970300660546": [
+"c17",
+"patient_087_node_0.tif"
+],
+"s_c9daca97895624": [
+"c16",
+"normal_057.tif"
+],
+"s_ca271a0342abab": [
+"c16",
+"normal_115.tif"
+],
+"s_cac5dc6bbcdba6": [
+"c16",
+"normal_135.tif"
+],
+"s_cb03f6a883a19c": [
+"c17",
+"patient_073_node_4.tif"
+],
+"s_cb069f095413fc": [
+"c17",
+"patient_077_node_2.tif"
+],
+"s_cb2ce02eda9e1b": [
+"c17",
+"patient_017_node_2.tif"
+],
+"s_cb3b5110e26a7b": [
+"c16",
+"normal_049.tif"
+],
+"s_cba8279214a33a": [
+"c17",
+"patient_071_node_4.tif"
+],
+"s_cbd91dbe806bdf": [
+"c17",
+"patient_083_node_3.tif"
+],
+"s_cbf2b25a462849": [
+"c16",
+"test_047.tif"
+],
+"s_cc686e2b320b95": [
+"c17",
+"patient_084_node_4.tif"
+],
+"s_cc6f52452de95c": [
+"c16",
+"normal_122.tif"
+],
+"s_cd621f5ca7227c": [
+"c16",
+"normal_023.tif"
+],
+"s_cd820b092d7f47": [
+"c16",
+"tumor_034.tif"
+],
+"s_cdfb7d0f1ffb67": [
+"c17",
+"patient_063_node_3.tif"
+],
+"s_ce34f9155e2a95": [
+"c17",
+"patient_057_node_3.tif"
+],
+"s_ce6a10d68166ea": [
+"c16",
+"tumor_098.tif"
+],
+"s_ce82961ee4c4c2": [
+"c17",
+"patient_031_node_4.tif"
+],
+"s_cece625f45d030": [
+"c17",
+"patient_077_node_0.tif"
+],
+"s_cf447229c565b9": [
+"c16",
+"test_051.tif"
+],
+"s_cf81e5864dd491": [
+"c16",
+"test_109.tif"
+],
+"s_cfcb99368fa09a": [
+"c17",
+"patient_030_node_1.tif"
+],
+"s_cffe34a34e6922": [
+"c17",
+"patient_037_node_3.tif"
+],
+"s_d06401af93c6e4": [
+"c16",
+"test_009.tif"
+],
+"s_d08aae272d2b55": [
+"c17",
+"patient_045_node_0.tif"
+],
+"s_d1075a92868acf": [
+"c16",
+"tumor_033.tif"
+],
+"s_d19384eeae12ce": [
+"c17",
+"patient_055_node_1.tif"
+],
+"s_d1987a23b18ef9": [
+"c17",
+"patient_010_node_1.tif"
+],
+"s_d1c6da1d7da9c7": [
+"c16",
+"normal_032.tif"
+],
+"s_d1cad869791f55": [
+"c16",
+"tumor_014.tif"
+],
+"s_d1e9eee054fe41": [
+"c17",
+"patient_050_node_4.tif"
+],
+"s_d1efe488d9d4d7": [
+"c16",
+"normal_120.tif"
+],
+"s_d21e861240affe": [
+"c17",
+"patient_018_node_2.tif"
+],
+"s_d27259f582e1ec": [
+"c17",
+"patient_038_node_1.tif"
+],
+"s_d279f8833b6d45": [
+"c17",
+"patient_085_node_3.tif"
+],
+"s_d2ae0f4b6a1b2c": [
+"c16",
+"normal_087.tif"
+],
+"s_d2c4b78903ef33": [
+"c17",
+"patient_081_node_4.tif"
+],
+"s_d32d83ed30df0e": [
+"c17",
+"patient_000_node_4.tif"
+],
+"s_d38b0e764611b9": [
+"c17",
+"patient_004_node_3.tif"
+],
+"s_d39652ef43b6fb": [
+"c17",
+"patient_037_node_1.tif"
+],
+"s_d3ab52ca09f776": [
+"c16",
+"normal_029.tif"
+],
+"s_d3c99b4bcd365e": [
+"c17",
+"patient_040_node_4.tif"
+],
+"s_d44a00420aa3cd": [
+"c17",
+"patient_046_node_2.tif"
+],
+"s_d5cf165c305591": [
+"c16",
+"normal_037.tif"
+],
+"s_d5eacb58af9599": [
+"c17",
+"patient_030_node_0.tif"
+],
+"s_d654d665df17c1": [
+"c17",
+"patient_046_node_1.tif"
+],
+"s_d65a3ccfdad1ca": [
+"c17",
+"patient_065_node_3.tif"
+],
+"s_d66eeb74bdd33d": [
+"c16",
+"test_110.tif"
+],
+"s_d692375e5be449": [
+"c17",
+"patient_045_node_2.tif"
+],
+"s_d72bd1f05c7776": [
+"c17",
+"patient_036_node_0.tif"
+],
+"s_d75fb680c3e9c9": [
+"c16",
+"tumor_018.tif"
+],
+"s_d78df6eacce0ab": [
+"c16",
+"tumor_082.tif"
+],
+"s_d7bf2e5955e99e": [
+"c17",
+"patient_056_node_1.tif"
+],
+"s_d82e0b63f8b515": [
+"c17",
+"patient_055_node_3.tif"
+],
+"s_d853ec487d6e05": [
+"c17",
+"patient_065_node_4.tif"
+],
+"s_d887206f5bbb0e": [
+"c16",
+"test_041.tif"
+],
+"s_d8921df9f2e869": [
+"c16",
+"normal_096.tif"
+],
+"s_d8a766609ff8b5": [
+"c17",
+"patient_038_node_4.tif"
+],
+"s_d8b00cb15365b0": [
+"c16",
+"test_086.tif"
+],
+"s_d8c133e9784606": [
+"c17",
+"patient_007_node_1.tif"
+],
+"s_d95d857c0238e8": [
+"c17",
+"patient_092_node_0.tif"
+],
+"s_d9b2a429107e8b": [
+"c16",
+"normal_127.tif"
+],
+"s_da9dc483980e17": [
+"c16",
+"tumor_108.tif"
+],
+"s_db0f3c01b7c24a": [
+"c17",
+"patient_076_node_4.tif"
+],
+"s_dba3543ce8401b": [
+"c17",
+"patient_096_node_2.tif"
+],
+"s_dbc7c7d49a2dbf": [
+"c16",
+"normal_054.tif"
+],
+"s_dbda8c3e6dfa59": [
+"c16",
+"test_063.tif"
+],
+"s_dc01d4118438e5": [
+"c16",
+"tumor_003.tif"
+],
+"s_dce445cff22dda": [
+"c16",
+"normal_074.tif"
+],
+"s_dd2eadcadb51d6": [
+"c17",
+"patient_058_node_3.tif"
+],
+"s_dd354b32346b63": [
+"c16",
+"tumor_069.tif"
+],
+"s_dd3eb94db71843": [
+"c17",
+"patient_072_node_1.tif"
+],
+"s_dd44fdeae550fc": [
+"c17",
+"patient_084_node_0.tif"
+],
+"s_dd793a9c8efe82": [
+"c17",
+"patient_051_node_2.tif"
+],
+"s_ddb1e362e1ef5b": [
+"c16",
+"normal_144.tif"
+],
+"s_ddeaca4662b995": [
+"c16",
+"tumor_053.tif"
+],
+"s_de096c903d358a": [
+"c16",
+"test_066.tif"
+],
+"s_de269d8e6561dc": [
+"c17",
+"patient_095_node_3.tif"
+],
+"s_de819997298908": [
+"c17",
+"patient_056_node_3.tif"
+],
+"s_de970a8d1d5d16": [
+"c17",
+"patient_006_node_4.tif"
+],
+"s_ded8ee97cd91c8": [
+"c16",
+"test_095.tif"
+],
+"s_df4fefe27c8d78": [
+"c16",
+"normal_137.tif"
+],
+"s_df84fea62e3d2e": [
+"c17",
+"patient_048_node_4.tif"
+],
+"s_e00f807658779e": [
+"c16",
+"tumor_105.tif"
+],
+"s_e013c35e51546a": [
+"c16",
+"normal_067.tif"
+],
+"s_e0305b511b70a4": [
+"c17",
+"patient_080_node_2.tif"
+],
+"s_e058bda52aa8ba": [
+"c17",
+"patient_025_node_3.tif"
+],
+"s_e0709929e4ffdc": [
+"c16",
+"tumor_080.tif"
+],
+"s_e09012a1dd2c23": [
+"c17",
+"patient_031_node_3.tif"
+],
+"s_e0c84baa22fb01": [
+"c17",
+"patient_005_node_3.tif"
+],
+"s_e1475170ed19d3": [
+"c17",
+"patient_003_node_2.tif"
+],
+"s_e163ace072c8ac": [
+"c17",
+"patient_029_node_0.tif"
+],
+"s_e1c85219ebc1dc": [
+"c16",
+"tumor_070.tif"
+],
+"s_e205148b857f90": [
+"c17",
+"patient_007_node_3.tif"
+],
+"s_e2febb9c81bf45": [
+"c16",
+"normal_027.tif"
+],
+"s_e30a0253a655f0": [
+"c17",
+"patient_068_node_0.tif"
+],
+"s_e33688fb35cd38": [
+"c17",
+"patient_065_node_0.tif"
+],
+"s_e343a4cf863927": [
+"c17",
+"patient_041_node_3.tif"
+],
+"s_e34aba18745d7f": [
+"c17",
+"patient_062_node_2.tif"
+],
+"s_e4427c0454a9b3": [
+"c17",
+"patient_089_node_2.tif"
+],
+"s_e494a4cfb128d9": [
+"c16",
+"tumor_062.tif"
+],
+"s_e4c2186f7310d4": [
+"c17",
+"patient_066_node_3.tif"
+],
+"s_e4c5c1957a79d0": [
+"c16",
+"tumor_048.tif"
+],
+"s_e4c762fe6f6a74": [
+"c16",
+"test_106.tif"
+],
+"s_e4e88e7c0d0dfb": [
+"c16",
+"test_085.tif"
+],
+"s_e4f2bfbb664bb6": [
+"c17",
+"patient_003_node_4.tif"
+],
+"s_e5649ab67efc0a": [
+"c16",
+"tumor_009.tif"
+],
+"s_e580e4229c1659": [
+"c17",
+"patient_045_node_3.tif"
+],
+"s_e658c58155ab2e": [
+"c17",
+"patient_018_node_4.tif"
+],
+"s_e67cdc7f0307bb": [
+"c17",
+"patient_019_node_2.tif"
+],
+"s_e804388208e7a0": [
+"c16",
+"test_038.tif"
+],
+"s_e856a85c9676a5": [
+"c17",
+"patient_062_node_0.tif"
+],
+"s_e89d9f3e29dabe": [
+"c17",
+"patient_073_node_3.tif"
+],
+"s_e8c27f8e43a111": [
+"c17",
+"patient_034_node_3.tif"
+],
+"s_e90c1673696b12": [
+"c16",
+"normal_114.tif"
+],
+"s_e92e33537243a9": [
+"c16",
+"test_050.tif"
+],
+"s_e949ebe36107dd": [
+"c17",
+"patient_027_node_3.tif"
+],
+"s_e95a2605aa7665": [
+"c16",
+"normal_075.tif"
+],
+"s_ea086b897e132d": [
+"c16",
+"normal_099.tif"
+],
+"s_ea9445a56ae774": [
+"c16",
+"tumor_066.tif"
+],
+"s_eaabfc5b7fe74f": [
+"c17",
+"patient_074_node_1.tif"
+],
+"s_eac00bb7d38ba7": [
+"c17",
+"patient_063_node_4.tif"
+],
+"s_eb6a0fa1d5e115": [
+"c16",
+"normal_113.tif"
+],
+"s_eb6a73c78886c8": [
+"c17",
+"patient_066_node_4.tif"
+],
+"s_ecb87e4c74d4d5": [
+"c17",
+"patient_051_node_4.tif"
+],
+"s_ecc9c0ded8747a": [
+"c16",
+"normal_008.tif"
+],
+"s_ecdcce56f15ac0": [
+"c17",
+"patient_016_node_1.tif"
+],
+"s_ed132b27b0edf9": [
+"c17",
+"patient_055_node_2.tif"
+],
+"s_ed4bc9b486e4c9": [
+"c16",
+"test_044.tif"
+],
+"s_edb72bd263b85e": [
+"c17",
+"patient_023_node_0.tif"
+],
+"s_ee672810c811aa": [
+"c16",
+"test_042.tif"
+],
+"s_eecbd896a1c505": [
+"c17",
+"patient_024_node_0.tif"
+],
+"s_eef89b4638ed9d": [
+"c17",
+"patient_043_node_4.tif"
+],
+"s_f0467a71c924dc": [
+"c17",
+"patient_099_node_0.tif"
+],
+"s_f08402a44ca87b": [
+"c17",
+"patient_075_node_1.tif"
+],
+"s_f0a7f76cb070ea": [
+"c17",
+"patient_081_node_0.tif"
+],
+"s_f131bff83add76": [
+"c17",
+"patient_005_node_0.tif"
+],
+"s_f16799c4dfd3f4": [
+"c16",
+"normal_117.tif"
+],
+"s_f1b419ea775ca7": [
+"c16",
+"normal_088.tif"
+],
+"s_f25d0d72b68642": [
+"c17",
+"patient_020_node_2.tif"
+],
+"s_f25ea7fa07bcc8": [
+"c17",
+"patient_011_node_0.tif"
+],
+"s_f26015a52cf66a": [
+"c17",
+"patient_092_node_2.tif"
+],
+"s_f27dd9787a6c6e": [
+"c16",
+"tumor_097.tif"
+],
+"s_f30782b51a688f": [
+"c17",
+"patient_021_node_2.tif"
+],
+"s_f3de4015b1576f": [
+"c17",
+"patient_078_node_4.tif"
+],
+"s_f472b48c077bd6": [
+"c16",
+"tumor_083.tif"
+],
+"s_f4fd8c8c628eac": [
+"c17",
+"patient_047_node_3.tif"
+],
+"s_f50a93955babb7": [
+"c17",
+"patient_035_node_4.tif"
+],
+"s_f543aa70925b22": [
+"c16",
+"test_008.tif"
+],
+"s_f58dac42643417": [
+"c16",
+"normal_083.tif"
+],
+"s_f5e8da5a20793f": [
+"c17",
+"patient_080_node_0.tif"
+],
+"s_f63640a9e78533": [
+"c17",
+"patient_014_node_2.tif"
+],
+"s_f6462033be13de": [
+"c16",
+"test_036.tif"
+],
+"s_f670d4d92582cc": [
+"c17",
+"patient_030_node_2.tif"
+],
+"s_f72afbe83d7596": [
+"c17",
+"patient_035_node_0.tif"
+],
+"s_f741ec35fd0f84": [
+"c16",
+"test_071.tif"
+],
+"s_f7b435c11001da": [
+"c17",
+"patient_015_node_1.tif"
+],
+"s_f8ab489bd7fad4": [
+"c16",
+"test_107.tif"
+],
+"s_f8d12a3c5cc7af": [
+"c17",
+"patient_009_node_1.tif"
+],
+"s_f9c49c1fad7532": [
+"c16",
+"normal_148.tif"
+],
+"s_fa1605e668297d": [
+"c16",
+"test_030.tif"
+],
+"s_fa2b15f5d55031": [
+"c16",
+"normal_050.tif"
+],
+"s_fa45619d12e4c8": [
+"c16",
+"normal_010.tif"
+],
+"s_fa8b6264dd1d91": [
+"c17",
+"patient_055_node_4.tif"
+],
+"s_facc98e33cfedc": [
+"c16",
+"normal_110.tif"
+],
+"s_faf884a1d56150": [
+"c17",
+"patient_074_node_3.tif"
+],
+"s_fb16308ebd9099": [
+"c16",
+"normal_013.tif"
+],
+"s_fbb64b63ad3664": [
+"c17",
+"patient_035_node_1.tif"
+],
+"s_fbcf12113bf56c": [
+"c17",
+"patient_006_node_3.tif"
+],
+"s_fc53441fb3350c": [
+"c16",
+"tumor_011.tif"
+],
+"s_fc6811fe12da11": [
+"c17",
+"patient_045_node_1.tif"
+],
+"s_fc952d1155e6a7": [
+"c17",
+"patient_091_node_4.tif"
+],
+"s_fd388788a15c42": [
+"c16",
+"test_058.tif"
+],
+"s_ff3b8ad920520f": [
+"c17",
+"patient_079_node_2.tif"
+],
+"s_ff78c861d1dc20": [
+"c17",
+"patient_044_node_0.tif"
+],
+"s_ff8f344042aa4a": [
+"c17",
+"patient_039_node_2.tif"
+],
+"s_ffe56de7a6a239": [
+"c17",
+"patient_093_node_2.tif"
+],
+"s_fff95a314f9c45": [
+"c17",
+"patient_061_node_4.tif"
+],
+"s_fffa190b9e04da": [
+"c17",
+"patient_001_node_4.tif"
+]
+}

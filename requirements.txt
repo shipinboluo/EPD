@@ -1,0 +1,14 @@
+torch==2.10.0
+transformers==5.5.4
+peft==0.18.1
+accelerate==1.13.0
+safetensors==0.7.0
+numpy==2.5.4
+scikit-learn==1.8.0
+pandas==2.3.3
+pillow==11.3.0
+opencv-python-headless>=4.11
+openslide-python==1.4.2
+openslide-bin
+tiffslide==2.5.1
+# flash-attn==2.8.3 (install after torch: pip install flash-attn --no-build-isolation)
