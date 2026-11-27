@@ -7,9 +7,8 @@ import time
 
 import numpy as np
 
-from .losses import field_label
 from .policy import chunks, run, script_action
-from .world import J0, P0, TOP, UP, Episode
+from .world import JUMP0, PAN0, TOP, UP, Episode, field_label
 
 
 def auroc(y, s):
@@ -72,7 +71,7 @@ def episode_row(e):
     r = {"sid": T.sid, "y": T.y, "g": T.g, "rD": e.rD, "rG": [float(x) for x in e.rG], "maxf": e.score(),
          "used": e.used, "turns": e.turns, "dmeas": dm, "dmeas0": e.measure()[0], "dmax": T.dmax,
          "nleaf": int(len(T.ly)), "lv": [sum(T.lvl(nd) == L for nd, _, _ in e.fnd) for L in range(5)],
-         "npan": sum(P0 <= x < J0 for x in e.hist), "njump": sum(J0 <= x < UP for x in e.hist),
+         "npan": sum(PAN0 <= x < JUMP0 for x in e.hist), "njump": sum(JUMP0 <= x < UP for x in e.hist),
          "nup": sum(x == UP for x in e.hist), "ntop": sum(x == TOP for x in e.hist), "stop": int(e.stop),
          "fnd": [[list(n), s] for n, s, _ in e.fnd], "hist": e.hist, "fx": fuse_x(e)}
     if T.y == 1:
@@ -119,26 +118,27 @@ def summarize(rows):
     return out
 
 
-def evaluate(a, P, pix, trees, B, d, name, rng, fus):
+def evaluate(args, policy, pixels, trees, B, d, name, rng, fus):
     """Greedy episodes with reading budget B on `trees` -> d/traj_<name>.jsonl, d/eval_<name>.npz, metrics."""
     t0 = time.time()
     rows, agree = [], []
     for ch in chunks(trees, 16):
         rec: list = []
-        eps = run(P, pix, [Episode(T, B) for T in ch], "greedy", rng, rec=rec, bs=a.bs)
+        episodes = run(policy, pixels, [Episode(T, B) for T in ch], "greedy", rng, rec=rec, bs=args.bs)
         agree += [int(ax == script_action(s0)) for _, s0, _, ax in rec]
-        rows += [episode_row(e) for e in eps]
+        rows += [episode_row(e) for e in episodes]
         for T in ch:
             T.drop_images()
     with open(d / f"traj_{name}.jsonl", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     col = lambda k: np.array([r[k] for r in rows])  # noqa: E731
-    np.savez(d / f"eval_{name}.npz", **{k: col(k) for k in ("sid", "y", "g", "rD", "rG", "maxf", "dmeas", "used", "fx")})
+    keys = ("sid", "y", "g", "rD", "rG", "maxf", "dmeas", "used", "fx")
+    np.savez(d / f"eval_{name}.npz", **{k: col(k) for k in keys})
     out = {"how": "greedy", "B": B, **summarize(rows), "sec": round(time.time() - t0)}
-    if a.eval_set == "c17" and not name.startswith("dev"):
+    if args.eval_set == "c17" and not name.startswith("dev"):
         from . import c17
-        out.update(c17.metrics(rows, a.c17_meta, a.c17_root, out_dir=d, name=name))
+        out.update(c17.metrics(rows, args.c17_meta, args.c17_root, out_dir=d, name=name))
     fz = fuse_fit(fus)
     if fz is not None:
         y = np.array([r["y"] for r in rows])

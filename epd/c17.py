@@ -100,12 +100,14 @@ def metrics(rows, meta, c17_root, out_dir=None, name="") -> dict:
     out["c17_annot_pos"] = len(an)
     out["c17_ev_hit_annot"] = float(np.mean([by[s]["ev_hit"] for s in an if "ev_hit" in by[s]])) if an else float("nan")
     dg = [s for s in an if meta[s]["g"] >= 1 and math.isfinite(meta[s]["dmax"])]
-    out["c17_diam_mae_annot"] = float(np.mean([abs(by[s]["dmeas"] - meta[s]["dmax"]) for s in dg])) if dg else float("nan")
+    out["c17_diam_mae_annot"] = (float(np.mean([abs(by[s]["dmeas"] - meta[s]["dmax"]) for s in dg])) if dg
+                                 else float("nan"))
     return out
 
 
 def main():
-    """Merge patient-level shards: python -m epd.c17 --runs RUN0,RUN1 --name s0 --out RUN --cache CACHE --c17-root DIR"""
+    """Merge patient-level shards:
+    python -m epd.c17 --runs RUN0,RUN1 --name s0 --out RUN --cache CACHE --c17-root DIR"""
     import argparse
     import json
 
@@ -117,16 +119,16 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--c17-root", required=True)
-    a = ap.parse_args()
-    rows = [json.loads(x) for r in a.runs.split(",") for x in open(Path(r) / f"traj_{a.name}.jsonl")]
-    d = Path(a.out)
+    args = ap.parse_args()
+    rows = [json.loads(x) for r in args.runs.split(",") for x in open(Path(r) / f"traj_{args.name}.jsonl")]
+    d = Path(args.out)
     d.mkdir(parents=True, exist_ok=True)
-    with open(d / f"traj_{a.name}.jsonl", "w") as f:
+    with open(d / f"traj_{args.name}.jsonl", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    res = {"runs": a.runs, "name": a.name, **summarize(rows),
-           **metrics(rows, c17_meta(a.cache), a.c17_root, out_dir=d, name=a.name)}
-    (d / f"c17_{a.name}.json").write_text(json.dumps(res, indent=1))
+    res = {"runs": args.runs, "name": args.name, **summarize(rows),
+           **metrics(rows, c17_meta(args.cache), args.c17_root, out_dir=d, name=args.name)}
+    (d / f"c17_{args.name}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res), flush=True)
 
 

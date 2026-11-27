@@ -21,10 +21,11 @@ epd/
   world.py      virtual microscope: field hierarchy (SlideTree), agent state (Episode), 31 actions, reading budget
   prompts.py    N / F / R prompts (student view) and privileged teacher views
   policy.py     student heads, scripted pathologist (S1 expert), perception model d_S, CAP hint, episode engine
-  model.py      Qwen3-VL student + LoRA, EMA teacher, divergences, verified target
-  targets.py    N-turn targets: teacher m_t, branch verification, KL-budget allocation, q*_t
-  losses.py     N / F / R distillation losses (EPD and the OPD-family transfers)
-  train.py      S1 / S2 training, GRPO / GiGPO, evaluation entry point
+  model.py      Qwen3-VL student + LoRA, prompt container, EMA teacher, token helpers, divergences
+  targets.py    KL-budget projection and verified target q*; S1 target; S2 N-turn pipeline (teacher m_t, branch
+                verification, KL-budget allocation)
+  losses.py     N / F / R distillation losses (EPD and the OPD-family transfers), GRPO / GiGPO loss
+  train.py      S1 / S2 training step and the command-line entry point (training and evaluation)
   evaluate.py   greedy evaluation, per-slide trajectories, C16 metrics, fusion readout
   c17.py        C17 metrics (slide AUROC, node-stage and patient pN kappa) and shard merging
   zeroshot.py   zero-shot VLM baseline served by vLLM
@@ -33,6 +34,8 @@ epd/
 data/slides.json  slide id -> (dataset, WSI file name)
 cache/            episode cache (see below)
 scripts/reproduce.sh  paper arms for one seed (S1, EPD, baselines, budget sweep, C17)
+scripts/smoke.sh      GPU smoke test on 3 slides (one training step + evaluation)
+tests/test_env.py     CPU smoke test on 3 cached slides (no WSIs, no model)
 ```
 
 ## Installation
@@ -40,13 +43,16 @@ scripts/reproduce.sh  paper arms for one seed (S1, EPD, baselines, budget sweep,
 Python 3.12, one 80 GB GPU per run (bfloat16).
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt && pip install -e .
 # optional, for the zero-shot baselines only
 pip install vllm==0.19.0
 ```
 
 `requirements.txt` pins the versions used for the paper (PyTorch 2.10 with CUDA 12.9, Transformers 5.5.4,
 PEFT 0.18.1). The student loads with FlashAttention-2 (`pip install flash-attn --no-build-isolation`).
+
+Smoke tests: `python -m pytest tests` (CPU, uses only `cache/`, a few seconds) and, once the data and adapters are
+in place, `C16=... READER=... S1=... bash scripts/smoke.sh` (one GPU, a few minutes).
 
 ## Data
 

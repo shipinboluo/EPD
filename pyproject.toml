@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epd"
+version = "1.0.0"
+description = "Executable Privileged Distillation for multi-turn whole-slide agents"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+# lower bounds = the versions used for the paper; requirements.txt pins them exactly
+dependencies = [
+    "torch>=2.10",
+    "transformers>=5.5.4",
+    "peft>=0.18.1",
+    "accelerate>=1.13",
+    "safetensors>=0.7",
+    "numpy>=2.0",
+    "scikit-learn>=1.8",
+    "pandas>=2.3",
+    "pillow>=11.3",
+    "opencv-python-headless>=4.11",
+    "openslide-python>=1.4.2",
+    "openslide-bin",
+    "tiffslide>=2.5.1",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm==0.19.0"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["epd"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

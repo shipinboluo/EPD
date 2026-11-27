@@ -45,7 +45,7 @@ class VLLMPolicy:
             flat = [i for g in grp for i in g]
             if any(not g for g in grp) or len(flat) != len(set(flat)):
                 raise ValueError(f"{path}: choice tokens empty or shared: {grp}")
-        self.st = SimpleNamespace(tokenize=lambda p: p, model=SimpleNamespace(eval=lambda: None))
+        self.student = SimpleNamespace(tokenize=lambda p: p, model=SimpleNamespace(eval=lambda: None))
 
     @staticmethod
     def _messages(p):

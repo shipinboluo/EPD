@@ -6,15 +6,17 @@ from __future__ import annotations
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-from .model import FIELD_Q, REGION_Q, Prompt, field_prompt, hint_question
-from .world import J0, JN, LET, LV, P0, PAN, STAGES, STOP, TOP, UP, Episode, sig
+from .model import Prompt
+from .world import JUMP0, N_JUMPS, CHILD_KEYS, LEVEL_NAMES, PAN0, PAN_KEYS, STAGES, STOP, TOP, UP, Episode, sig
 
 SYS = ("You are an expert pathologist reading an H&E-stained lymph node whole-slide image for metastatic breast "
        "carcinoma at a virtual microscope: survey at low power, move to suspicious fields, magnify them, and check "
        "suspicious findings at high power before deciding.\n")
-DQ = "\nFinal report. Does this slide contain metastatic breast carcinoma? Answer Yes or No."
-GQ = ("\nFinal report. Stage of the largest metastasis: N = none, I = isolated tumor cells (< 0.2 mm), "
-      "M = micrometastasis (0.2-2 mm), L = macrometastasis (> 2 mm). Answer with one letter.")
+DIAG_Q = "\nFinal report. Does this slide contain metastatic breast carcinoma? Answer Yes or No."
+STAGE_Q = ("\nFinal report. Stage of the largest metastasis: N = none, I = isolated tumor cells (< 0.2 mm), "
+           "M = micrometastasis (0.2-2 mm), L = macrometastasis (> 2 mm). Answer with one letter.")
+FIELD_Q = "\nDoes this image contain metastatic breast carcinoma (tumor cells)? Answer Yes or No."
+REGION_Q = "\nDoes this region contain metastatic breast carcinoma (tumor cells)? Answer Yes or No."
 try:
     FONT = ImageFont.load_default(size=30)
 except TypeError:                     # Pillow < 10.1
@@ -54,7 +56,7 @@ def child_rects(ep, nd):
     """Lettered sub-field boxes (black = unread, grey = read); --valid-boxes keeps the enterable ones only."""
     T = ep.T
     keep = ep.left if Episode.vbox else (lambda c: ep.cnt.get(c, 0) < ep.sz(c))
-    return [(T.box(c), (0, 0, 0) if c not in ep.read else (120, 120, 120), 2, LET[k])
+    return [(T.box(c), (0, 0, 0) if c not in ep.read else (120, 120, 120), 2, CHILD_KEYS[k])
             for k, c in enumerate(T.children(nd)[0]) if c is not None and keep(c)]
 
 
@@ -65,9 +67,9 @@ def jump_rects(ep):
 # ----------------------------------------------------------------------------------------------- text blocks
 def memory(ep):
     T = ep.T
-    mem = [f"{q} ({LV[T.lvl(n)]}): p={sig(s):.2f}" for n, s, q in ep.fnd[-8:]]
-    js = [f"#{k + 1} ({LV[T.lvl(n)]}, p={sig(s):.2f})" for k, n in enumerate(ep.jumps())
-          for nn, s, _ in ep.fnd if nn == n][:JN]
+    mem = [f"{q} ({LEVEL_NAMES[T.lvl(n)]}): p={sig(s):.2f}" for n, s, q in ep.fnd[-8:]]
+    js = [f"#{k + 1} ({LEVEL_NAMES[T.lvl(n)]}, p={sig(s):.2f})" for k, n in enumerate(ep.jumps())
+          for nn, s, _ in ep.fnd if nn == n][:N_JUMPS]
     d, k = ep.measure()
     return ("Recent findings: " + ("; ".join(mem) if mem else "none") +
             "\nSuspicious fields not yet confirmed: " + (", ".join(js) if js else "none") +
@@ -81,17 +83,17 @@ def option_text(ep, ok):
     for k in np.flatnonzero(ok[:16]):
         c = ch[k]
         if c[0] == "z":
-            out.append(f"{LET[k]} prior {sig(T.hz[c[1], c[2]]):.2f}")
+            out.append(f"{CHILD_KEYS[k]} prior {sig(T.hz[c[1], c[2]]):.2f}")
             continue
         m = sum(T.tis[x] for x in T.leaves(c) if T.bof[x] not in ep.read and T.leaf_node(x) not in ep.read)
-        s = f"{LET[k]} unread tissue {m:.1f}"
+        s = f"{CHILD_KEYS[k]} unread tissue {m:.1f}"
         if T.leaf_of(c) is not None:
             s += f", prior {sig(T.hv[T.leaf_of(c)]):.2f}"
         out.append(s + (", read" if c in ep.read else ""))
-    for d in np.flatnonzero(ok[P0:J0]):
+    for d in np.flatnonzero(ok[PAN0:JUMP0]):
         nb = T.neighbor(ep.cur, d)
         t = T.btis.get(nb, T.tis[T.leaf_of(nb)] if T.leaf_of(nb) is not None else 0.0)
-        out.append(f"{PAN[d]} tissue {t:.1f}" + (", read" if nb in ep.read else ", unread"))
+        out.append(f"{PAN_KEYS[d]} tissue {t:.1f}" + (", read" if nb in ep.read else ", unread"))
     return "; ".join(out) if out else "none"
 
 
@@ -111,7 +113,7 @@ def prior_text(ep):
 
 
 # ----------------------------------------------------------------------------------------------- turns
-def n_prompt(ep, pix, hint=None):
+def n_prompt(ep, pixels, hint=None):
     """N turn. hint = (green level-0 boxes, text): privileged teacher view, never shown to the student."""
     T, nd = ep.T, ep.cur
     root, rb = T.root, T.box(T.root)
@@ -121,20 +123,20 @@ def n_prompt(ep, pix, hint=None):
                  "red = suspicious, blue = benign; orange #k = suspicious fields not yet confirmed):", "task")
     base = evidence_rects(ep) + jump_rects(ep)
     if nd == root:
-        p.image(draw(T.image(pix, root), rb, base + child_rects(ep, root) + hb), "img")
+        p.image(draw(T.image(pixels, root), rb, base + child_rects(ep, root) + hb), "img")
         where = "You are at the overview; the lettered boxes are fields you can move to."
     else:
-        p.image(draw(T.image(pix, root), rb, base + [(T.box(nd), (255, 200, 0), 5, None)] + hb), "img")
+        p.image(draw(T.image(pixels, root), rb, base + [(T.box(nd), (255, 200, 0), 5, None)] + hb), "img")
         p.text(f"\nCurrent field {ep.path()} (yellow on the overview) at {T.mpp(nd):.2f} um/pixel "
-               f"({LV[T.lvl(nd)]}); lettered boxes are its sub-fields:", "ztxt")
-        p.image(draw(T.image(pix, nd), T.box(nd), child_rects(ep, nd) + hb), "zimg")
+               f"({LEVEL_NAMES[T.lvl(nd)]}); lettered boxes are its sub-fields:", "ztxt")
+        p.image(draw(T.image(pixels, nd), T.box(nd), child_rects(ep, nd) + hb), "zimg")
         where = ""
     ok = ep.valid()
     opts = ["a letter A-P to move into that sub-field"] if ok[:16].any() else []
-    if ok[P0:J0].any():
+    if ok[PAN0:JUMP0].any():
         opts.append("W/X/Y/Z to pan up/right/down/left at the same power")
-    if ok[J0:UP].any():
-        opts.append(f"1-{int(ok[J0:UP].sum())} to jump to suspicious field #k")
+    if ok[JUMP0:UP].any():
+        opts.append(f"1-{int(ok[JUMP0:UP].sum())} to jump to suspicious field #k")
     if ok[UP]:
         opts.append("U to go back to lower power")
     if ok[TOP]:
@@ -148,17 +150,18 @@ def n_prompt(ep, pix, hint=None):
     return p
 
 
-def r_prompt(ep, pix, q, hint=False):
-    """R turn (q = DQ or GQ). hint=True adds the reference annotation (privileged teacher view)."""
+def r_prompt(ep, pixels, q, hint=False):
+    """R turn (q = DIAG_Q or STAGE_Q). hint=True adds the reference annotation (privileged teacher view)."""
     T = ep.T
     p = Prompt()
     p.text(SYS + f"You have finished reading the slide. Overview at {T.mpp(T.root):.1f} um/pixel with your evidence "
                  "map (examined fields framed, red = suspicious, blue = benign):", "task")
-    p.image(draw(T.image(pix, T.root), T.box(T.root), evidence_rects(ep)), "img")
+    p.image(draw(T.image(pixels, T.root), T.box(T.root), evidence_rects(ep)), "img")
     n = [sum(T.lvl(nd) == L for nd, _, _ in ep.fnd) for L in (1, 2, 3, 4)]
     top = sorted(ep.fnd, key=lambda x: -x[1])[:6]
     txt = (f"\nFields read: {n[0]} low power, {n[1]} scan power, {n[2]} medium power, {n[3]} high power."
-           "\nMost suspicious findings: " + "; ".join(f"{qq} ({LV[T.lvl(nd)]}): p={sig(s):.2f}" for nd, s, qq in top)
+           "\nMost suspicious findings: "
+           + "; ".join(f"{qq} ({LEVEL_NAMES[T.lvl(nd)]}): p={sig(s):.2f}" for nd, s, qq in top)
            + "\n" + memory(ep).split("\n")[-1]) + (prior_text(ep) if Episode.rprior else "")
     if hint:
         txt += (f"\nReference annotation: the slide is {'POSITIVE' if T.y else 'NEGATIVE'}"
@@ -166,6 +169,22 @@ def r_prompt(ep, pix, q, hint=False):
     p.text(txt + q, "q")
     p.text("", "suffix")
     return p
+
+
+# ----------------------------------------------------------------------------------------------- F turn
+def field_prompt(img, mpp, question=FIELD_Q) -> Prompt:
+    """Single-field F-turn prompt (also the warm-start reader prompt)."""
+    p = Prompt()
+    p.text(f"You are an expert pathologist. This is an H&E-stained lymph node image at {mpp:.2f} um/pixel:", "task")
+    p.image(img, "img")
+    p.text(question, "q")
+    p.text("", "suffix")
+    return p
+
+
+def hint_question(q, y):
+    """Answer-hint question of the label-privileged teachers (OPSD, ViGOS, Med-OPD) and the F-turn hint view."""
+    return q + f" (Hint: the correct answer is {'Yes' if y else 'No'}.)"
 
 
 def region_prompt(img, mpp, child, cmpp, what, ztext=None, question=REGION_Q):
@@ -185,15 +204,15 @@ def pair_prompt(img, mpp, child, cmpp, what):
     return region_prompt(img, mpp, child, cmpp, what)
 
 
-def f_prompt(ep, pix, nd, hint=None, tile_for_leaf=None):
+def f_prompt(ep, pixels, nd, hint=None, tile_for_leaf=None):
     """F turn on field nd: one field image, or a 10x leaf + 40x sub-tile. hint = label (answer-hint teacher view);
     tile_for_leaf shows leaf nd together with that tile (evidence view of the lesion-privileged baselines)."""
     T = ep.T
     if nd[0] == "z" or tile_for_leaf is not None:
         c, t = (nd[1], nd[2]) if nd[0] == "z" else (T.leaf_of(nd), tile_for_leaf)
-        lf = T.image(pix, T.leaf_node(c))
-        zt = f"\nMagnified sub-tile {LET[t]} (row {t // 4 + 1}, column {t % 4 + 1}) at {T.zmpp:.2f} um/pixel:"
+        lf = T.image(pixels, T.leaf_node(c))
+        zt = f"\nMagnified sub-tile {CHILD_KEYS[t]} (row {t // 4 + 1}, column {t % 4 + 1}) at {T.zmpp:.2f} um/pixel:"
         q = REGION_Q if hint is None else hint_question(REGION_Q, hint)
-        return region_prompt(lf, float(T.mpp1[c]), T.image(pix, ("z", c, t)), T.zmpp, "", zt, q)
+        return region_prompt(lf, float(T.mpp1[c]), T.image(pixels, ("z", c, t)), T.zmpp, "", zt, q)
     q = FIELD_Q if hint is None else hint_question(FIELD_Q, hint)
-    return field_prompt(T.image(pix, nd), T.mpp(nd), q)
+    return field_prompt(T.image(pixels, nd), T.mpp(nd), q)

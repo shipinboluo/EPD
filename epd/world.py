@@ -13,21 +13,26 @@ import math
 
 import numpy as np
 
-from .data import TAU_AREA, Slide  # noqa: F401  (TAU_AREA re-exported for hints)
+from .data import Slide
 
-LET = "ABCDEFGHIJKLMNOP"
-PAN = ["W", "X", "Y", "Z"]
+CHILD_KEYS = "ABCDEFGHIJKLMNOP"
+PAN_KEYS = ["W", "X", "Y", "Z"]
 DIRS = [(0, -1), (1, 0), (0, 1), (-1, 0)]          # (di, dj); i = column (x), j = row (y)
-JN = 8
-ACTS = list(LET) + PAN + [str(k + 1) for k in range(JN)] + ["U", "R", "S"]
-NA = len(ACTS)
-P0, J0, UP, TOP, STOP = 16, 20, 28, 29, 30
+N_JUMPS = 8
+ACTS = list(CHILD_KEYS) + PAN_KEYS + [str(k + 1) for k in range(N_JUMPS)] + ["U", "R", "S"]
+N_ACTIONS = len(ACTS)
+PAN0, JUMP0, UP, TOP, STOP = 16, 20, 28, 29, 30
 STAGES = ["N", "I", "M", "L"]                       # none, isolated tumor cells, micro-, macrometastasis
-LV = ["overview", "low power", "scan power (5x)", "medium power (10x)", "high power (40x)"]
+LEVEL_NAMES = ["overview", "low power", "scan power (5x)", "medium power (10x)", "high power (40x)"]
 
 
 def sig(x):
     return 1.0 / (1.0 + math.exp(-float(np.clip(x, -30, 30))))
+
+
+def field_label(T, nd):
+    """Verification label of a field: 1 / 0 / -1 unknown (a 40x tile takes the label of its leaf)."""
+    return int(T.ly[nd[1]]) if nd[0] == "z" else T.label(nd)
 
 
 class SlideTree:
@@ -82,7 +87,8 @@ class SlideTree:
         if nd[0] == "z":
             return np.array([nd[1]])
         _, i0, j0, i1, j1 = nd
-        return np.flatnonzero((self.ij[:, 0] >= i0) & (self.ij[:, 0] < i1) & (self.ij[:, 1] >= j0) & (self.ij[:, 1] < j1))
+        i, j = self.ij[:, 0], self.ij[:, 1]
+        return np.flatnonzero((i >= i0) & (i < i1) & (j >= j0) & (j < j1))
 
     def leaf_of(self, nd):
         """Leaf index if nd is a 1x1 leaf node, else None."""
@@ -149,17 +155,17 @@ class SlideTree:
         ly = self.ly[self.leaves(nd)]
         return 1 if (ly == 1).any() else (0 if (ly == 0).all() else -1)
 
-    def image(self, pix, nd):
+    def image(self, pixels, nd):
         """RGB image of a field (overview 768 px, all other fields 1024 px on the long side)."""
         if nd not in self.img:
-            self.img[nd] = pix.crop(self.sid, self.box(nd), 768 if nd == self.root else 1024)
+            self.img[nd] = pixels.crop(self.sid, self.box(nd), 768 if nd == self.root else 1024)
         return self.img[nd]
 
     def drop_images(self):
         self.img = {}
 
     def lvl(self, nd):
-        """Power level 0-4 of a field (see LV)."""
+        """Power level 0-4 of a field (see LEVEL_NAMES)."""
         if nd not in self._lv:
             if nd[0] == "z":
                 v = 4
@@ -273,7 +279,7 @@ class Episode:
         """Unconfirmed suspicious scan blocks / leaves, most suspicious first (targets of actions 1-8)."""
         out = []
         for nd, s, _ in sorted(self.fnd, key=lambda x: -x[1]):
-            if s <= self.tau or len(out) >= JN:
+            if s <= self.tau or len(out) >= N_JUMPS:
                 break
             if self.T.lvl(nd) in (2, 3) and nd != self.cur and nd not in out and not self.confirmed(nd) \
                     and self.left(nd):
@@ -281,13 +287,13 @@ class Episode:
         return out
 
     def valid(self):
-        T, ok = self.T, np.zeros(NA, bool)
+        T, ok = self.T, np.zeros(N_ACTIONS, bool)
         for k, c in enumerate(T.children(self.cur)[0]):
             ok[k] = c is not None and self.left(c)
         for d in range(4):
             nb = T.neighbor(self.cur, d)
-            ok[P0 + d] = nb is not None and self.left(nb)
-        ok[J0:J0 + len(self.jumps())] = True
+            ok[PAN0 + d] = nb is not None and self.left(nb)
+        ok[JUMP0:JUMP0 + len(self.jumps())] = True
         ok[UP] = len(self.stack) > 1
         ok[TOP] = len(self.stack) > 2
         ok[STOP] = self.used >= min(self.min_stop, self.B)
@@ -302,10 +308,10 @@ class Episode:
         T = self.T
         if a < 16:
             return T.children(self.cur)[0][a]
-        if a < J0:
-            return T.neighbor(self.cur, a - P0)
+        if a < JUMP0:
+            return T.neighbor(self.cur, a - PAN0)
         if a < UP:
-            return self.jumps()[a - J0]
+            return self.jumps()[a - JUMP0]
         if a == UP:
             return self.stack[-2]
         return T.root if a == TOP else None
@@ -401,7 +407,7 @@ class Episode:
     def path(self):
         out = []
         for p, c in zip(self.stack[:-1], self.stack[1:]):
-            out.append(LET[self.T.children(p)[0].index(c)])
+            out.append(CHILD_KEYS[self.T.children(p)[0].index(c)])
         return ">".join(out) or "overview"
 
     def finding(self, s):

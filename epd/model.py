@@ -1,4 +1,5 @@
-"""Qwen3-VL student (one shared policy for N/F/R turns), prompt container, EMA teacher and token helpers."""
+"""Qwen3-VL student (one shared policy for N/F/R turns), prompt container, EMA teacher, token helpers and
+divergences."""
 from __future__ import annotations
 
 import contextlib
@@ -12,8 +13,6 @@ import torch.nn.functional as F
 LORA_TARGET_LM = r".*language_model.*\.(q_proj|k_proj|v_proj|o_proj|gate_proj|up_proj|down_proj)$"
 USER_OPEN = "<|im_start|>user\n"
 TURN_CLOSE = "<|im_end|>\n<|im_start|>assistant\n"
-FIELD_Q = "\nDoes this image contain metastatic breast carcinoma (tumor cells)? Answer Yes or No."
-REGION_Q = "\nDoes this region contain metastatic breast carcinoma (tumor cells)? Answer Yes or No."
 
 
 # ----------------------------------------------------------------------------------------------- prompts
@@ -36,21 +35,6 @@ class Prompt:
     def image(self, img: np.ndarray, tag: str = "") -> "Prompt":
         self.segments.append(Segment("image", img, tag))
         return self
-
-
-def field_prompt(img, mpp, question=FIELD_Q) -> Prompt:
-    """Single-field F-turn prompt (also the warm-start reader prompt)."""
-    p = Prompt()
-    p.text(f"You are an expert pathologist. This is an H&E-stained lymph node image at {mpp:.2f} um/pixel:", "task")
-    p.image(img, "img")
-    p.text(question, "q")
-    p.text("", "suffix")
-    return p
-
-
-def hint_question(q, y):
-    """Answer-hint question of the label-privileged teachers (OPSD, ViGOS, Med-OPD) and the F-turn hint view."""
-    return q + f" (Hint: the correct answer is {'Yes' if y else 'No'}.)"
 
 
 # ----------------------------------------------------------------------------------------------- student
@@ -201,17 +185,17 @@ class EMATeacher:
 
 
 # ----------------------------------------------------------------------------------------------- tokens
-def token_ids(st, words):
+def token_ids(student, words):
     """First-token ids of each surface form (e.g. 'A' and ' A')."""
-    return sorted({st.encode(w)[0] for w in words})
+    return sorted({student.encode(w)[0] for w in words})
 
 
-def yes_no_ids(st):
+def yes_no_ids(student):
     """Cached decision-token ids: yn = [Yes forms, No forms], ync = canonical [Yes, No]."""
-    if not hasattr(st, "_yn"):
-        st._yn = dict(yn=[token_ids(st, ["Yes", " Yes"]), token_ids(st, ["No", " No"])],
-                      ync=[st.encode("Yes")[0], st.encode("No")[0]])
-    return st._yn
+    if not hasattr(student, "_yn"):
+        student._yn = dict(yn=[token_ids(student, ["Yes", " Yes"]), token_ids(student, ["No", " No"])],
+                           ync=[student.encode("Yes")[0], student.encode("No")[0]])
+    return student._yn
 
 
 def group_logprobs(lp, groups):
@@ -249,43 +233,3 @@ def div_rkl(lpT, lpS):
 
 def div_fkl(lpT, lpS):
     return (lpT.exp() * (lpT - lpS)).sum(-1)
-
-
-# ----------------------------------------------------------------------------------------------- KL-budget projection
-def kl_projection(p, A, eps):
-    """q ∝ p exp(A / beta) with KL(q || p) = eps (bisection on log10 beta)."""
-    def q_of(beta):
-        z = np.log(np.maximum(p, 1e-12)) + A / beta
-        z -= z.max()
-        q = np.exp(z)
-        return q / q.sum()
-
-    def kl(q):
-        return float(np.sum(q * (np.log(np.maximum(q, 1e-12)) - np.log(np.maximum(p, 1e-12)))))
-
-    lo, hi = -8.0, 8.0
-    if kl(q_of(10 ** lo)) <= eps:
-        return q_of(10 ** lo)
-    for _ in range(40):
-        mid = 0.5 * (lo + hi)
-        if kl(q_of(10 ** mid)) > eps:
-            lo = mid
-        else:
-            hi = mid
-    return q_of(10 ** hi)
-
-
-def verified_target(m, C, r, a, eps):
-    """Target q* = argmax_q E_q[A] s.t. KL(q || m) <= eps, with advantages A = r - E_b r on the verified set C
-    (b = m|C mixed with uniform, weight a.baseline_mix) and A = 0 off C. Returns (q*, A on C); q* = m when
-    eps = 0 or the signal is below a.delta."""
-    C = np.asarray(C)
-    b = (1 - a.baseline_mix) * m[C] / max(m[C].sum(), 1e-12) + a.baseline_mix / len(C)
-    A = np.zeros(len(m))
-    A[C] = r - (b * r).sum()
-    if eps <= 0 or np.abs(A[C]).max() < a.delta:
-        return m, A[C]
-    v = np.flatnonzero(m > 0)
-    q = np.zeros(len(m))
-    q[v] = kl_projection(m[v], A[v], eps)
-    return q, A[C]

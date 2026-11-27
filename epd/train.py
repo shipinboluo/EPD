@@ -19,155 +19,88 @@ import torch
 
 from .data import c16_split, c16_stages, c17_meta, c17_slides
 from .evaluate import evaluate, fuse_x
-from .losses import f_items, f_loss, field_label, n_loss, r_loss
+from .losses import f_items, f_loss, n_loss, pg_loss, r_loss, reward
 from .model import EMATeacher, build_student, load_adapter
 from .pixels import Pixels
 from .policy import Perception, Policy, run, script_action
-from .prompts import n_prompt
-from .targets import pick_states, teacher_n, verify_n
+from .targets import pick_states, smooth_target, teacher_n, verify_n
 from .world import Episode, SlideTree
 
 CAL: collections.deque = collections.deque(maxlen=3)    # F scores on negative training slides (last 3 steps)
 FUS: collections.deque = collections.deque(maxlen=480)  # (fusion features, y) of recent training episodes
 
 
-# ----------------------------------------------------------------------------------------------- S1 / RL targets
-def smooth_target(ok, k, ls):
-    """Label-smoothed one-hot on action k over the valid moves."""
-    q = ls * ok / ok.sum()
-    q[k] += 1 - ls
-    return q
-
-
-def reward(a, e):
-    """Outcome reward of an episode: correct diagnosis + 0.5 x stage closeness (+ lesion-field term) - read cost."""
-    T = e.T
-    r = float((e.rD > 0) == (T.y == 1))
-    if T.g >= 0:
-        r += 0.5 * (1 - abs(int(np.argmax(e.rG)) - T.g) / 3)
-    if a.grew > 0 and T.y == 1:    # abnormality reward: distinct tumour fields read (cap 4)
-        r += a.grew * min(1.0, len({nd for nd, _, _ in e.fnd if field_label(T, nd) == 1}) / 4)
-    return r - a.gview * e.used
-
-
-def state_key(s):
-    return (id(s.T), tuple(s.stack), frozenset(s.read), frozenset(s.cnt.items()), frozenset(s.closed.items()), s.used)
-
-
-def step_advantage(rec, R, gam=0.95):
-    """GiGPO step-level advantage A_S: anchor groups = identical agent states met in different rollouts of a slide;
-    within a group the discounted return gam^(n_i - 1 - t) R_i is normalized (singleton groups: A_S = 0)."""
-    by: dict = {}
-    for j, (i, *_r) in enumerate(rec):
-        by.setdefault(i, []).append(j)
-    ret = np.zeros(len(rec))
-    for i, js in by.items():
-        n = len(js)
-        for t, j in enumerate(js):
-            ret[j] = gam ** (n - 1 - t) * R[i]
-    grp: dict = {}
-    for j, (_i, s, *_r) in enumerate(rec):
-        grp.setdefault(state_key(s), []).append(j)
-    a_s = np.zeros(len(rec))
-    multi = 0
-    for js in grp.values():
-        if len(js) < 2:
-            continue
-        multi += len(js)
-        g = ret[js]
-        if g.std() > 1e-8:
-            a_s[js] = (g - g.mean()) / (g.std() + 1e-6)
-    return a_s, {"anchor_frac": multi / max(len(rec), 1), "n_groups": sum(len(v) > 1 for v in grp.values())}
-
-
-def pg_loss(a, P, pix, rec, sel, adv, R):
-    """GRPO: -A * log pi(a_t) over the sampled N turns, A = A_E(episode) [+ w A_S(state) with --gigpo w]."""
-    a_s, st = step_advantage(rec, R) if a.gigpo > 0 else (np.zeros(len(rec)), {})
-    P.st.model.train()
-    out, used = [], []
-    for i, js in sel.items():
-        for j in js:
-            A = float(adv[i]) + a.gigpo * float(a_s[j])
-            if abs(A) < 1e-8:
-                continue
-            _, s0, _, ax = rec[j]
-            lz = P.n([P.st.tokenize(n_prompt(s0, pix))], s0.valid()[None])[0]
-            loss = -A * lz[ax] / (len(js) * len(sel))
-            (a.wn * loss).backward()
-            out.append(float(lz[ax].detach()))
-            used.append(abs(float(a_s[j])) > 0)
-    if a.gigpo > 0:
-        st["sel_step_frac"] = float(np.mean(used)) if used else 0.0
-    return out, st
-
-
 # ----------------------------------------------------------------------------------------------- one training step
-def train_step(a, P, pix, ema, tp, tn, rng, ds, step):
+def train_step(args, policy, pixels, ema, tp, tn, rng, perception, step):
     """Roll out K episodes on each of `slides` sampled slides (half positive), then accumulate N / F / R losses."""
     t0 = time.time()
-    nb = a.slides // 2
+    nb = args.slides // 2
     sl = [tp[i] for i in rng.choice(len(tp), nb, replace=False)] + \
-         [tn[i] for i in rng.choice(len(tn), a.slides - nb, replace=False)]
-    eps = [Episode(T, a.budget) for T in sl for _ in range(a.K)]
+         [tn[i] for i in rng.choice(len(tn), args.slides - nb, replace=False)]
+    episodes = [Episode(T, args.budget) for T in sl for _ in range(args.K)]
     rec: list = []
     beta = 1.0
-    if a.phase == "s1":                                  # DAgger: the script acts w.p. 1 - beta (rounds split steps)
-        bs_ = [float(x) for x in a.betas.split(",")]
-        beta = bs_[min(len(bs_) - 1, (step - 1) * len(bs_) // max(a.steps, 1))]
-    run(P, pix, eps, "sample", rng, rec=rec, bs=a.bs, beta=beta)
-    CAL.append(np.array([s for e in eps if e.T.y == 0 for _, s, _ in e.fnd] or [np.nan]))
-    FUS.extend((fuse_x(e), int(e.T.y)) for e in eps)
-    ds.add(eps)
-    st = {"beta": beta, "used": float(np.mean([e.used for e in eps])), "turns": float(np.mean([e.turns for e in eps])),
-          "accD": float(np.mean([(e.rD > 0) == (e.T.y == 1) for e in eps])),
-          "accG": float(np.mean([int(np.argmax(e.rG)) == e.T.g for e in eps if e.T.g >= 0])),
-          "nN": len(rec), "t_roll": round(time.time() - t0)}
-    sel = pick_states(a, rec, rng)
+    if args.phase == "s1":                                  # DAgger: the script acts w.p. 1 - beta (rounds split steps)
+        bs_ = [float(x) for x in args.betas.split(",")]
+        beta = bs_[min(len(bs_) - 1, (step - 1) * len(bs_) // max(args.steps, 1))]
+    run(policy, pixels, episodes, "sample", rng, rec=rec, bs=args.bs, beta=beta)
+    CAL.append(np.array([s for e in episodes if e.T.y == 0 for _, s, _ in e.fnd] or [np.nan]))
+    FUS.extend((fuse_x(e), int(e.T.y)) for e in episodes)
+    perception.add(episodes)
+    stats = {"beta": beta, "used": float(np.mean([e.used for e in episodes])),
+             "turns": float(np.mean([e.turns for e in episodes])),
+             "accD": float(np.mean([(e.rD > 0) == (e.T.y == 1) for e in episodes])),
+             "accG": float(np.mean([int(np.argmax(e.rG)) == e.T.g for e in episodes if e.T.g >= 0])),
+             "nN": len(rec), "t_roll": round(time.time() - t0)}
+    sel = pick_states(args, rec, rng)
     js = [j for v in sel.values() for j in v]
     t1 = time.time()
-    if a.phase == "s1":
+    if args.phase == "s1":
         items = []
         for j in js:
             s0 = rec[j][1]
             ok = s0.valid()
-            items.append((s0, smooth_target(ok, script_action(s0), a.ls), ok))
-        st["agree"] = float(np.mean([int(np.argmax(rec[j][2])) == int(np.argmax(q)) for j, (_, q, _) in zip(js, items)]))
-        st["n_loss"] = float(np.mean(n_loss(a, P, pix, items, ce=True)))
-    elif a.nav == "opd":
-        mT = dict(zip(js, teacher_n(a, P, pix, a.ema0 if a.baseline == "vigos" else ema, [rec[j][1] for j in js], ds)))
-        st["t_teach"] = round(time.time() - t1)
-        q, vs = verify_n(a, P, pix, rec, sel, mT, ds, rng)
-        st["t_ver"] = round(time.time() - t1) - st["t_teach"]
+            items.append((s0, smooth_target(ok, script_action(s0), args.ls), ok))
+        stats["agree"] = float(np.mean([int(np.argmax(rec[j][2])) == int(np.argmax(q))
+                                        for j, (_, q, _) in zip(js, items)]))
+        stats["n_loss"] = float(np.mean(n_loss(args, policy, pixels, items, ce=True)))
+    elif args.nav == "opd":
+        teacher = args.ema0 if args.baseline == "vigos" else ema
+        mT = dict(zip(js, teacher_n(args, policy, pixels, teacher, [rec[j][1] for j in js], perception)))
+        stats["t_teach"] = round(time.time() - t1)
+        q, vs = verify_n(args, policy, pixels, rec, sel, mT, perception, rng)
+        stats["t_ver"] = round(time.time() - t1) - stats["t_teach"]
         for k, v in vs.items():
-            st[k] = float(np.mean(v)) if isinstance(v, list) and v else (float(v) if not isinstance(v, list) else 0.0)
-        st["agree_T"] = float(np.mean([int(np.argmax(rec[j][2])) == int(np.argmax(mT[j])) for j in js]))
-        st["n_loss"] = float(np.mean(n_loss(a, P, pix, [(rec[j][1], q[j], rec[j][1].valid()) for j in js], ce=False)))
+            stats[k] = (float(np.mean(v)) if v else 0.0) if isinstance(v, list) else float(v)
+        stats["agree_T"] = float(np.mean([int(np.argmax(rec[j][2])) == int(np.argmax(mT[j])) for j in js]))
+        items = [(rec[j][1], q[j], rec[j][1].valid()) for j in js]
+        stats["n_loss"] = float(np.mean(n_loss(args, policy, pixels, items, ce=False)))
     else:                                                # grpo / gigpo: advantage normalized over the K rollouts
-        R = np.array([reward(a, e) for e in eps])
-        adv = np.zeros(len(eps))
+        R = np.array([reward(args, e) for e in episodes])
+        adv = np.zeros(len(episodes))
         for s in range(len(sl)):
-            g = R[s * a.K:(s + 1) * a.K]
-            adv[s * a.K:(s + 1) * a.K] = (g - g.mean()) / (g.std() + 1e-6)
-        st["R"] = float(R.mean())
-        lo, gs = pg_loss(a, P, pix, rec, sel, adv, R)
-        st["n_loss"] = float(np.mean(lo or [0.0]))
-        st.update(gs)
+            g = R[s * args.K:(s + 1) * args.K]
+            adv[s * args.K:(s + 1) * args.K] = (g - g.mean()) / (g.std() + 1e-6)
+        stats["R"] = float(R.mean())
+        lo, gs = pg_loss(args, policy, pixels, rec, sel, adv, R)
+        stats["n_loss"] = float(np.mean(lo or [0.0]))
+        stats.update(gs)
     t2 = time.time()
-    st["t_n"] = round(t2 - t1)
-    if a.wf > 0:
-        fi = [x for e in eps for x in f_items(a, [e], rng)]
-        fo = f_loss(a, P, pix, ema, fi) if fi else []
-        st["f_loss"] = float(np.mean([x[0] for x in fo])) if fo else 0.0
-        st["f_acc"] = float(np.mean([x[1] for x in fo])) if fo else 0.0
-        st["nF"] = len(fi)
+    stats["t_n"] = round(t2 - t1)
+    if args.wf > 0:
+        fi = [x for e in episodes for x in f_items(args, [e], rng)]
+        fo = f_loss(args, policy, pixels, ema, fi) if fi else []
+        stats["f_loss"] = float(np.mean([x[0] for x in fo])) if fo else 0.0
+        stats["f_acc"] = float(np.mean([x[1] for x in fo])) if fo else 0.0
+        stats["nF"] = len(fi)
     t3 = time.time()
-    st["t_f"] = round(t3 - t2)
-    if a.wr > 0:
-        st["r_loss"] = float(np.mean(r_loss(a, P, pix, ema, eps)))
-    st["t_r"] = round(time.time() - t3)
+    stats["t_f"] = round(t3 - t2)
+    if args.wr > 0:
+        stats["r_loss"] = float(np.mean(r_loss(args, policy, pixels, ema, episodes)))
+    stats["t_r"] = round(time.time() - t3)
     for T in sl:
         T.drop_images()
-    return st
+    return stats
 
 
 # ----------------------------------------------------------------------------------------------- CLI
@@ -250,15 +183,15 @@ def parse_args(argv=None):
 
 
 def main(argv=None):
-    a = parse_args(argv)
-    Episode.survey, Episode.rprior, Episode.min_stop = a.survey, a.probe_prior, a.min_stop
-    Episode.vbox, Episode.otext = a.valid_boxes, a.option_text
-    Episode.mt = float(a.mtau) if a.mtau not in ("", "auto") else None
-    if a.vllm:
-        a.steps = 0
-    d = Path(a.out)
+    args = parse_args(argv)
+    Episode.survey, Episode.rprior, Episode.min_stop = args.survey, args.probe_prior, args.min_stop
+    Episode.vbox, Episode.otext = args.valid_boxes, args.option_text
+    Episode.mt = float(args.mtau) if args.mtau not in ("", "auto") else None
+    if args.vllm:
+        args.steps = 0
+    d = Path(args.out)
     d.mkdir(parents=True, exist_ok=True)
-    (d / "args.json").write_text(json.dumps(vars(a), indent=1))
+    (d / "args.json").write_text(json.dumps(vars(args), indent=1))
     logf = open(d / "log.jsonl", "a")
 
     def log(rec):
@@ -267,47 +200,48 @@ def main(argv=None):
         print(json.dumps(rec), flush=True)
 
     torch.set_num_threads(8)
-    rng = np.random.default_rng(a.seed)
-    torch.manual_seed(a.seed)
-    stages = c16_stages(a.cache)
+    rng = np.random.default_rng(args.seed)
+    torch.manual_seed(args.seed)
+    stages = c16_stages(args.cache)
     tree = lambda s: SlideTree(s, stages.get(s.sid))  # noqa: E731
-    tr, dv, te = c16_split(a.cache)
+    tr, dv, te = c16_split(args.cache)
     fit = [tree(s) for s in tr if s.label is not None and s.zok.any()]
     evt = [tree(s) for s in dv if s.label is not None and s.zok.any()]
     tp, tn = [t for t in fit if t.y == 1], [t for t in fit if t.y == 0]
     vr = np.random.default_rng(0)
     vp, vn = [t for t in evt if t.y == 1], [t for t in evt if t.y == 0]
-    dev = [vp[i] for i in vr.choice(len(vp), min(len(vp), a.dev_n // 2), replace=False)] + \
-          [vn[i] for i in vr.choice(len(vn), min(len(vn), a.dev_n - a.dev_n // 2), replace=False)]
-    if a.eval_split == "test":                      # train on C16 train, select on C16 dev, report on C16 test
+    dev = [vp[i] for i in vr.choice(len(vp), min(len(vp), args.dev_n // 2), replace=False)] + \
+          [vn[i] for i in vr.choice(len(vn), min(len(vn), args.dev_n - args.dev_n // 2), replace=False)]
+    if args.eval_split == "test":                      # train on C16 train, select on C16 dev, report on C16 test
         evt = [tree(s) for s in te]
         vp = [t for t in evt if t.y == 1]
-    if a.eval_set == "c17":                         # external test: no dev evaluation
-        a.c17_meta = c17_meta(a.cache)
-        evt, dev = [SlideTree(s, a.c17_meta[s.sid]) for s in c17_slides(a.cache, a.eval_shard)], []
+    if args.eval_set == "c17":                         # external test: no dev evaluation
+        args.c17_meta = c17_meta(args.cache)
+        evt, dev = [SlideTree(s, args.c17_meta[s.sid]) for s in c17_slides(args.cache, args.eval_shard)], []
         vp = [t for t in evt if t.y == 1]
-    if a.max_slides:
-        evt, dev = evt[:a.max_slides], dev[:a.max_slides]
+    if args.max_slides:
+        evt, dev = evt[:args.max_slides], dev[:args.max_slides]
     log({"event": "data", "fit_pos": len(tp), "fit_neg": len(tn), "eval": len(evt), "eval_pos": len(vp),
          "dev": len(dev), "stage": {str(k): sum(t.g == k for t in evt) for k in (-1, 0, 1, 2, 3)}})
-    pix = Pixels(a.slides_json, {"c16": a.c16_images, "c17": a.c17_images})
-    if a.vllm:
+    pixels = Pixels(args.slides_json, {"c16": args.c16_images, "c17": args.c17_images})
+    if args.vllm:
         from .zeroshot import VLLMPolicy
-        P, params, st = VLLMPolicy(a.vllm, a.tp, a.vllm_len), [], None
+        policy, params, student = VLLMPolicy(args.vllm, args.tp, args.vllm_len), [], None
     else:
-        st = build_student(a.base_model, a.reader_adapter or None, a.lora_r)
-        if a.adapter:
-            load_adapter(st, a.adapter)
-        P = Policy(st)
-        params = [p for p in st.model.parameters() if p.requires_grad]
-    ema = EMATeacher(params, a.ema_rate)
-    a.ema0 = EMATeacher(params, 0.0) if a.baseline == "vigos" else None   # ViGOS: frozen copy of the initial policy
-    a.orng = np.random.default_rng(a.seed + 1000)
-    opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=0.0) if params else None
+        student = build_student(args.base_model, args.reader_adapter or None, args.lora_r)
+        if args.adapter:
+            load_adapter(student, args.adapter)
+        policy = Policy(student)
+        params = [p for p in student.model.parameters() if p.requires_grad]
+    ema = EMATeacher(params, args.ema_rate)
+    # ViGOS: frozen copy of the initial policy
+    args.ema0 = EMATeacher(params, 0.0) if args.baseline == "vigos" else None
+    args.orng = np.random.default_rng(args.seed + 1000)
+    opt = torch.optim.AdamW(params, lr=args.lr, weight_decay=0.0) if params else None
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 5)) if params else None
     erng = np.random.default_rng(1)
-    ds = Perception()
-    Bs = [int(x) for x in (a.eval_B or str(a.budget)).split(",")]
+    perception = Perception()
+    Bs = [int(x) for x in (args.eval_B or str(args.budget)).split(",")]
 
     def upd_fn():
         torch.nn.utils.clip_grad_norm_(params, 1.0)
@@ -315,35 +249,36 @@ def main(argv=None):
         sched.step()
         opt.zero_grad(set_to_none=True)
         ema.update()
-    a.upd_fn = upd_fn
+    args.upd_fn = upd_fn
 
     def checkpoint_eval(step, final):
-        if a.mtau == "auto" and CAL:
-            Episode.mt = float(np.nanquantile(np.concatenate(CAL), a.mq))
-        if a.mtau:
+        if args.mtau == "auto" and CAL:
+            Episode.mt = float(np.nanquantile(np.concatenate(CAL), args.mq))
+        if args.mtau:
             log({"event": "cal", "step": step, "mtau": Episode.mt, "ncal": int(sum(len(c) for c in CAL))})
         if dev:
-            log({"event": "dev", "step": step, **evaluate(a, P, pix, dev, a.budget, d, f"dev_s{step}", erng, FUS)})
+            res = evaluate(args, policy, pixels, dev, args.budget, d, f"dev_s{step}", erng, FUS)
+            log({"event": "dev", "step": step, **res})
         if final:
             for B in Bs:
-                nm = f"s{step}" if B == a.budget else f"greedy_B{B}_s{step}"
-                log({"event": "eval", "step": step, **evaluate(a, P, pix, evt, B, d, nm, erng, FUS)})
+                nm = f"s{step}" if B == args.budget else f"greedy_B{B}_s{step}"
+                log({"event": "eval", "step": step, **evaluate(args, policy, pixels, evt, B, d, nm, erng, FUS)})
 
-    if a.steps == 0:
+    if args.steps == 0:
         checkpoint_eval(0, True)
-    for step in range(1, a.steps + 1):
+    for step in range(1, args.steps + 1):
         t0 = time.time()
-        rec = train_step(a, P, pix, ema, tp, tn, rng, ds, step)
+        rec = train_step(args, policy, pixels, ema, tp, tn, rng, perception, step)
         gn = float(torch.nn.utils.clip_grad_norm_(params, 1.0))
         opt.step()
         sched.step()
         opt.zero_grad(set_to_none=True)
         ema.update()
         log({"event": "step", "step": step, "grad_norm": gn, "sec": round(time.time() - t0, 1), **rec,
-             "ds": {str(L): [round(float(x), 3) for x in ds.w[L]] for L in ds.w}})
-        if step % a.eval_every == 0 or step == a.steps:
-            st.model.save_pretrained(str(d / "adapter"))
-            checkpoint_eval(step, step == a.steps)
+             "ds": {str(L): [round(float(x), 3) for x in perception.w[L]] for L in perception.w}})
+        if step % args.eval_every == 0 or step == args.steps:
+            student.model.save_pretrained(str(d / "adapter"))
+            checkpoint_eval(step, step == args.steps)
     log({"event": "done"})
 
 
