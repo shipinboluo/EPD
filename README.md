@@ -77,7 +77,7 @@ labels and the metrics; see `epd/data.py` for the fields. Slide ids are mapped t
 
 The student is Qwen3-VL-8B-Instruct with the S0 field reader merged into the base (`--reader-adapter`).
 The S0 reader, the S1 adapter and the trained S2 adapters of the paper are released at
-https://huggingface.co/XXX/EPD (`s0_field_reader/`, `s1_init/`, `epd/seed*/`, `ablations/`). Every run
+https://huggingface.co/shipinboluo/EPD (`s0_field_reader/`, `s1_init/`, `epd/seed*/`, `ablations/`, `baselines/`). Every run
 reads pixels from the WSIs, so `--c16-images` (and `--c17-images` for C17) is always required.
 
 ## Training
