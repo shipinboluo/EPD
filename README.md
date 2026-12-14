@@ -183,7 +183,7 @@ python -m epd.train "${DATA[@]}" --out runs/s1 --phase s1 --survey 0 --no-probe-
   --steps 24 --upd 6 --lr 3e-5 --betas 0 --eval-every 12 --eval-split dev
 ```
 
-**S2: EPD** (90 steps = 45 + 45).
+**S2: EPD**
 
 ```bash
 python -m epd.train "${DATA[@]}" --out runs/epd_45 --adapter runs/s1/adapter
