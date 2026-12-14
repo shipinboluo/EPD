@@ -9,20 +9,27 @@
 </p>
 
 <p align="center">
-  <a href="#main-results">Results</a> · <a href="#method">Method</a> · <a href="#quick-start">Quick start</a> · <a href="#training">Training</a> · <a href="#evaluation">Evaluation</a> · <a href="#citation">Citation</a>
+  <a href="#case-demo">Case demo</a> · <a href="#main-results">Results</a> · <a href="#method">Method</a> · <a href="#quick-start">Quick start</a> · <a href="#training">Training</a> · <a href="#evaluation">Evaluation</a> · <a href="#citation">Citation</a>
 </p>
 
 <p align="center">
   <a href="assets/teaser.png"><img src="assets/teaser.png" width="680" alt="A 0.30 mm metastasis missed at low power by privileged OPD and detected at 40× by EPD. Below: training signals for OPD, outcome RL and EPD."></a>
 </p>
 
-**Same slide, different decisions.** On this CAMELYON16 case, the privileged OPD agent sees the lesion only at low power and reports no tumor. The EPD agent zooms to 40× and correctly reports a 0.30 mm micrometastasis. [Watch the case video (MP4, 2:17)](assets/demo.mp4).
-
+**Same slide, different decisions.** On this CAMELYON16 case, the privileged OPD agent sees the lesion only at low power and reports no tumor. The EPD agent zooms to 40× and correctly reports a 0.30 mm micrometastasis.
 A teacher with lesion annotations can point to a tiny metastasis. But if the student cannot recognize it at the current magnification, copying that move may not improve the diagnosis. We call this mismatch the **execution gap**.
 
 EPD asks a different question: **Which of the teacher’s suggestions can the student follow through on?** During training, the student tries short continuations from the same microscope state. EPD shifts the target toward actions that lead to better outcomes, while a KL budget limits how far the target can move from the teacher. Turns where the choices make a larger difference receive more of that budget.
 
 The Qwen3-VL-8B agent learns three decisions: **navigate** to a location and magnification (N), **interpret** the field (F), and **report** the diagnosis and stage of the largest metastasis (R). At test time, the student reads the slide without the privileged teacher.
+
+## Case demo
+
+Follow the agents across four CAMELYON16 slides: a macrometastasis, two micrometastases and a tumor-free slide. **Case 2** shows the 0.30 mm lesion pictured above.
+
+![Animated microscope trajectories and final diagnoses for four CAMELYON16 cases](assets/cases.gif)
+
+*52-second loop at 2× speed.* [Full video at original speed (MP4, 2:17)](assets/demo.mp4)
 
 ## Main results
 
